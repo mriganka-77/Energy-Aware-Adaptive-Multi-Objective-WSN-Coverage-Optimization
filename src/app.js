@@ -29,6 +29,7 @@ const STATE = {
   isOptimized: false,
   baselineMetrics: null,
   showBubbles: true,
+  showGhosts: false,
   isOrbitCam: false,
   audioEnabled: true,
   nodes: [],
@@ -1385,10 +1386,26 @@ function rebuildSceneMeshes() {
 
   const nodes = STATE.nodes;
   const sphereGeo = new THREE.SphereGeometry(STATE.sensingRadius, 24, 16);
+  const ghostGeo = STATE.showGhosts ? new THREE.SphereGeometry(0.95, 10, 8) : null;
+  const ghostMat = STATE.showGhosts ? new THREE.MeshBasicMaterial({ color: 0x94A3B8, transparent: true, opacity: 0.45 }) : null;
+  const trailMat = STATE.showGhosts ? new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.45 }) : null;
 
   nodes.forEach((node) => {
     const isAlive = (node.energy > 0.001);
     const isSleeping = (node.sleepState === 'sleep');
+
+    // 0. Before/After Initial Ghost & Displacement Trail
+    if (STATE.showGhosts && node.initialX !== undefined && Math.hypot(node.x - node.initialX, node.y - node.initialY) > 0.4) {
+      const ghost = new THREE.Mesh(ghostGeo, ghostMat);
+      ghost.position.set(node.initialX, node.initialY, 1.0);
+      linkGroup.add(ghost);
+
+      const trailGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(node.initialX, node.initialY, 1.0),
+        new THREE.Vector3(node.x, node.y, 1.6)
+      ]);
+      linkGroup.add(new THREE.Line(trailGeo, trailMat));
+    }
 
     // 1. Translucent Sensing Disks
     if (isAlive && STATE.showBubbles) {
@@ -1867,6 +1884,14 @@ window.toggleSensingBubbles = function () {
   STATE.showBubbles = !STATE.showBubbles;
   const btn = document.getElementById('btn-toggle-bubbles');
   if (btn) btn.classList.toggle('active', STATE.showBubbles);
+  rebuildSceneMeshes();
+};
+
+window.toggleInitialGhosts = function () {
+  SFX.click();
+  STATE.showGhosts = !STATE.showGhosts;
+  const btn = document.getElementById('btn-toggle-ghosts');
+  if (btn) btn.classList.toggle('active', STATE.showGhosts);
   rebuildSceneMeshes();
 };
 
@@ -3143,6 +3168,25 @@ function initApp() {
             const elFndDelta = document.getElementById('hud-fnd-delta');
             if (elFnd) elFnd.innerText = `Round ${fndInfo.fnd}`;
             if (elFndDelta) elFndDelta.innerText = `HND (50% Alive): Round ${fndInfo.hnd}`;
+          }
+
+          // Live Benchmark Table row update
+          const totalDisp = STATE.nodes.reduce((acc, n) => acc + Math.hypot(n.x - n.initialX, n.y - n.initialY), 0);
+          const moveEnergy = totalDisp * 0.005;
+          const totalInitE = STATE.nodes.length * 0.50;
+          const retainedPct = Math.max(0, ((totalInitE - moveEnergy) / totalInitE) * 100);
+          const algoRow = document.querySelector(`.clickable-algo-row[data-algo="${selectedAlgo}"]`);
+          if (algoRow && algoRow.children.length >= 6) {
+            algoRow.children[1].innerHTML = `<b>${STATE.metrics.coverage.toFixed(2)}%</b>`;
+            algoRow.children[2].innerHTML = `<b>${STATE.metrics.overlap.toFixed(2)}%</b>`;
+            algoRow.children[3].innerHTML = `<b>${totalDisp.toFixed(1)} m</b>`;
+            algoRow.children[4].innerHTML = `<b>${moveEnergy.toFixed(3)} J</b>`;
+            algoRow.children[5].innerHTML = `<b>${retainedPct.toFixed(1)}%</b>`;
+            document.querySelectorAll('.clickable-algo-row').forEach(r => r.classList.remove('active-row'));
+            algoRow.classList.add('active-row');
+          }
+          if (typeof updateRadarComparison === 'function') {
+            updateRadarComparison(selectedAlgo);
           }
 
           optBtn.innerText = `Re-run ${selectedAlgo.toUpperCase()} Optimization`;

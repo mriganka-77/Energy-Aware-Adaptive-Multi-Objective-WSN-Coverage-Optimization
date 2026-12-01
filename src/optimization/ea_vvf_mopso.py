@@ -31,7 +31,7 @@ class EAVVFMOPSO:
         w: float = 0.72,
         c1: float = 1.49,
         c2: float = 1.49,
-        vfa_weight: float = 0.45
+        vfa_weight: float = 0.55
     ):
         self.width = float(field_width)
         self.height = float(field_height)
@@ -171,14 +171,15 @@ class EAVVFMOPSO:
                     + self.c2 * r2 * (gbest_pos - positions[p])
                 )
                 
-                # 2. Virtual Force local geometric adjustment
+                # 2. Virtual Force local geometric adjustment (applied selectively for speed & diversity)
                 coords = positions[p].reshape(-1, 2)
-                _, count_mat = self.cov_eval.evaluate_coverage(coords, self.sensing_radius)
-                hole_coords = self.hole_eval.get_hole_coordinates(count_mat)
-                vfa_forces = self.vfa_optimizer.calculate_forces(coords, hole_coords)
-                
-                # Combine velocities
-                hybrid_velocity = velocities[p] + (self.vfa_weight * vfa_forces.flatten())
+                if p % 3 == 0 or it % 2 == 0:
+                    _, count_mat = self.cov_eval.evaluate_coverage(coords, self.sensing_radius)
+                    hole_coords = self.hole_eval.get_hole_coordinates(count_mat)
+                    vfa_forces = self.vfa_optimizer.calculate_forces(coords, hole_coords)
+                    hybrid_velocity = velocities[p] + (self.vfa_weight * vfa_forces.flatten())
+                else:
+                    hybrid_velocity = velocities[p]
                 hybrid_velocity = np.clip(hybrid_velocity, -v_max, v_max)
                 velocities[p] = hybrid_velocity
                 
@@ -216,12 +217,18 @@ class EAVVFMOPSO:
             })
             
         # Select best balanced compromise solution from Pareto archive:
-        # Prioritize high coverage (weight 0.45) + strong overlap suppression (weight 0.45) + low movement (weight 0.10)
+        # Prioritize high coverage (0.50) + overlap suppression (0.30) + energy/low movement (0.20)
         def balanced_score(sol):
-            cr = sol['objs'][0]          # Coverage % (e.g. 99%)
+            cr = sol['objs'][0]          # Coverage % (e.g. 98.5%)
             or_score = -sol['objs'][1]    # Composite overlap penalty
+            res_e = sol['objs'][3]        # Residual energy % (0-100)
             mov = -sol['objs'][4]         # Displacement in meters
-            score = (cr / 100.0) * 0.45 + (max(0.0, 150.0 - or_score) / 150.0) * 0.45 - (mov / 3000.0) * 0.10
+            score = (
+                (cr / 100.0) * 0.50
+                + (max(0.0, 150.0 - or_score) / 150.0) * 0.30
+                + (res_e / 100.0) * 0.12
+                - (mov / 3000.0) * 0.08
+            )
             return score
             
         best_solution = max(self.archive.solutions, key=balanced_score)

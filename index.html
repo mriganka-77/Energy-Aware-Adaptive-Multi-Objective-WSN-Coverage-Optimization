@@ -3,214 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WSN Spatial Topology & Multi-Hop Routing Laboratory</title>
+  <title>WSN Lab • EA-VVF-MOPSO & Hybrid Routing</title>
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
 </head>
 <body>
-  <!-- Ambient Liquid Dark Motion Background Canvas -->
+  <!-- Subtle Ambient Background -->
   <canvas id="ambient-liquid-canvas"></canvas>
 
-  <!-- ================= APPLICATION HEADER ================= -->
+  <!-- ================= COMPACT APPLICATION HEADER ================= -->
   <header class="app-header">
     <div class="brand-logo" onclick="location.reload()">
       <div class="brand-mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
           <polyline points="2 17 12 22 22 17"></polyline>
           <polyline points="2 12 12 17 22 12"></polyline>
         </svg>
       </div>
       <div class="brand-text">
-        <span class="brand-title">WSN TOPOLOGY LAB</span>
-        <span class="brand-subtitle">EA-VVF-MOPSO Engine</span>
+        <span class="brand-title">WSN Lab</span>
+        <span class="brand-subtitle">EA-VVF-MOPSO</span>
       </div>
-      <span class="brand-badge">RESEARCH WORKBENCH</span>
     </div>
 
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs">
+    <!-- Centered Segmented Navigation -->
+    <nav class="nav-tabs" aria-label="Primary Navigation">
       <button class="nav-tab-btn active" data-tab="3d-sim" data-explain="nav-3d">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg>
-        <span>3D Field Topology</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>3D Topology</span>
       </button>
       <button class="nav-tab-btn" data-tab="2d-grid" data-explain="nav-2d">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
-        <span>Voronoi & Multiplicity</span>
+        <span>Voronoi &amp; Heatmap</span>
       </button>
       <button class="nav-tab-btn" data-tab="routing" data-explain="nav-routing">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="m15 5 7 7-7 7"></path></svg>
-        <span>Routing Protocols</span>
+        <span>Routing</span>
       </button>
       <button class="nav-tab-btn" data-tab="code" data-explain="nav-code">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-        <span>Algorithm Source</span>
+        <span>Source</span>
       </button>
       <button class="nav-tab-btn" data-tab="theory" data-explain="nav-theory">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
-        <span>Formulation & Theory</span>
+        <span>Theory</span>
       </button>
     </nav>
 
     <div class="header-actions">
-      <!-- Export Research Dropdown Toolbar -->
       <div class="export-dropdown-wrapper">
-        <button id="btn-export-menu" class="btn-export-menu" data-explain="btn-export-menu" title="Export Research Datasets and Figures">
+        <button id="btn-export-menu" class="btn-header-pill" data-explain="btn-export-menu" title="Export Datasets & Figures">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Export Research</span>
+          <span>Export</span>
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div class="export-dropdown-menu" id="export-dropdown-menu">
           <button id="btn-export-csv" class="export-menu-item" data-explain="btn-export-csv">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
             <div>
               <div class="export-item-title">Topology Dataset (.CSV)</div>
-              <div class="export-item-sub">Node coordinates, battery, and cluster roles</div>
+              <div class="export-item-sub">Coordinates, battery &amp; roles</div>
             </div>
           </button>
           <button id="btn-export-json" class="export-menu-item" data-explain="btn-export-json">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
             <div>
               <div class="export-item-title">Metrics Telemetry (.JSON)</div>
-              <div class="export-item-sub">CR, OR, HR, K, FND and scenario parameters</div>
+              <div class="export-item-sub">CR, OR, HR, K &amp; FND summary</div>
             </div>
           </button>
           <button id="btn-export-snapshot" class="export-menu-item" data-explain="btn-export-snapshot">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
             <div>
-              <div class="export-item-title">Publication Figure (.PNG)</div>
-              <div class="export-item-sub">High-res canvas snapshot for LaTeX / IEEE</div>
+              <div class="export-item-title">Canvas Snapshot (.PNG)</div>
+              <div class="export-item-sub">High-res figure for reports</div>
             </div>
           </button>
         </div>
       </div>
 
-      <button id="btn-audio-toggle" class="btn-sound-toggle" title="Toggle Synthesized Audio Feedback" data-explain="btn-audio">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        <span id="audio-text">Audio Feedback</span>
-      </button>
-      <a href="/WSN_Coverage_Optimization_Complete_Guide.pdf" download="WSN_Coverage_Optimization_Complete_Guide.pdf" class="btn-download-pdf" title="Download Master Research Specification PDF" data-explain="btn-pdf">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        <span>Technical Guide PDF</span>
+      <a href="/WSN_Coverage_Optimization_Complete_Guide.pdf" download="WSN_Coverage_Optimization_Complete_Guide.pdf" class="btn-header-pill" title="Download Technical Guide PDF" data-explain="btn-pdf">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        <span>Guide PDF</span>
       </a>
-      <div class="live-indicator">
+
+      <button id="btn-audio-toggle" class="btn-header-pill btn-sound-toggle" title="Toggle Audio Feedback" data-explain="btn-audio">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <span id="audio-text">Sound</span>
+      </button>
+
+      <div class="live-indicator" title="Simulation Engine Ready">
         <span class="live-dot"></span>
-        <span>ENGINE ONLINE</span>
+        <span>Live</span>
       </div>
     </div>
   </header>
 
-  <!-- ================= MAIN DASHBOARD CONTAINER ================= -->
+  <!-- ================= MAIN WORKSPACE ================= -->
   <main class="app-container">
 
-    <!-- Top Live HUD Metrics Banner -->
-    <section class="metrics-grid">
-      <div class="glass-panel metric-card glass-panel-cyan" data-tilt data-explain="hud-cr">
-        <div class="metric-label">
-          <span>Coverage Ratio (CR)</span>
-          <span class="metric-tag">Target Area</span>
+    <!-- Compact Single-Row Telemetry Bar -->
+    <section class="metrics-strip glass-panel">
+      <div class="metric-item" data-explain="hud-cr">
+        <div class="metric-top">
+          <span class="metric-label">Coverage (CR)</span>
+          <span class="metric-dot dot-cyan"></span>
         </div>
         <div class="metric-value" id="hud-coverage">94.57%</div>
         <div class="metric-delta delta-neutral" id="hud-coverage-delta-wrap">
-          <span id="hud-coverage-delta">Initial random deployment baseline</span>
+          <span id="hud-coverage-delta">Random baseline</span>
         </div>
       </div>
 
-      <div class="glass-panel metric-card glass-panel-amber" data-tilt data-explain="hud-or">
-        <div class="metric-label">
-          <span>Overlap Redundancy (OR)</span>
-          <span class="metric-tag">Sensing Overlap</span>
+      <div class="metric-item" data-explain="hud-or">
+        <div class="metric-top">
+          <span class="metric-label">Overlap (OR)</span>
+          <span class="metric-dot dot-amber"></span>
         </div>
         <div class="metric-value" id="hud-overlap">81.65%</div>
         <div class="metric-delta delta-neutral" id="hud-overlap-delta-wrap">
-          <span id="hud-overlap-delta">Baseline sensing overlap</span>
+          <span id="hud-overlap-delta">Sensing redundancy</span>
         </div>
       </div>
 
-      <div class="glass-panel metric-card glass-panel-emerald" data-tilt data-explain="hud-hr">
-        <div class="metric-label">
-          <span>Blindspot Ratio (HR)</span>
-          <span class="metric-tag">Coverage Holes</span>
+      <div class="metric-item" data-explain="hud-hr">
+        <div class="metric-top">
+          <span class="metric-label">Holes (HR)</span>
+          <span class="metric-dot dot-emerald"></span>
         </div>
         <div class="metric-value" id="hud-holes">5.43%</div>
         <div class="metric-delta delta-neutral" id="hud-holes-delta-wrap">
-          <span id="hud-holes-delta">Unmonitored field blindspots</span>
+          <span id="hud-holes-delta">Uncovered blindspots</span>
         </div>
       </div>
 
-      <div class="glass-panel metric-card glass-panel-purple" data-tilt data-explain="hud-fnd">
-        <div class="metric-label">
-          <span>First Node Dead (FND)</span>
-          <span class="metric-tag">Hybrid Protocol</span>
+      <div class="metric-item" data-explain="hud-fnd">
+        <div class="metric-top">
+          <span class="metric-label">First Node Dead</span>
+          <span class="metric-dot dot-purple"></span>
         </div>
         <div class="metric-value" id="hud-fnd">Round 535</div>
         <div class="metric-delta delta-positive" id="hud-fnd-delta-wrap">
-          <span id="hud-fnd-delta">5.94x lifetime gain vs. LEACH (R90)</span>
+          <span id="hud-fnd-delta">5.94x vs. LEACH</span>
         </div>
       </div>
 
-      <div class="glass-panel metric-card" data-tilt data-explain="hud-k">
-        <div class="metric-label">
-          <span>Mean Multiplicity (K)</span>
-          <span class="metric-tag">Degree of Redundancy</span>
+      <div class="metric-item" data-explain="hud-k">
+        <div class="metric-top">
+          <span class="metric-label">Multiplicity (K)</span>
+          <span class="metric-dot dot-slate"></span>
         </div>
         <div class="metric-value" id="hud-multiplicity">3.18x</div>
         <div class="metric-delta delta-neutral">
-          <span>Average sensors monitoring covered point</span>
+          <span>Sensors per point</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= VIEW 1: 3D VIRTUAL SIMULATION ================= -->
+    <!-- ================= VIEW 1: 3D FIELD TOPOLOGY ================= -->
     <section class="tab-view active" id="view-3d-sim">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Field Topology & Sensor Deployment</h2>
-          <p class="section-subtitle">WebGL interactive simulation showing spatial coordinates, translucent sensing disks, radio link graph, and Base Station relay.</p>
-        </div>
-      </div>
-
       <div class="sim-workspace-grid">
-        <!-- 3D Viewport with Parallax Motion -->
+
+        <!-- 3D Viewport -->
         <div class="glass-panel viewport-container" id="viewport-frame">
           <div id="threejs-canvas-container"></div>
 
-          <!-- Floating Spatial Interaction Toolbar -->
-          <div class="viewport-toolbar" id="viewport-toolbar" data-explain="viewport-toolbar">
-            <button class="tool-btn active" id="btn-tool-inspect" title="Inspect & Orbit 3D Camera">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-              <span>Inspect</span>
-            </button>
-            <button class="tool-btn" id="btn-tool-drag" title="Drag & Relocate Sensor Nodes">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v7M10 10.5V6a2 2 0 0 0-4 0v8.5a6.5 6.5 0 0 0 13 0V13a2 2 0 0 0-4 0v-2"/></svg>
-              <span>Relocate</span>
-            </button>
-            <button class="tool-btn" id="btn-tool-inject" title="Click on Ground to Inject Custom Sensor">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-              <span>Inject</span>
-            </button>
-            <button class="tool-btn" id="btn-tool-delete" title="Click on Sensor to Decommission">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-              <span>Remove</span>
-            </button>
+          <!-- Top Floating Info Pills -->
+          <div class="viewport-overlay-top">
+            <div class="viewport-pill">
+              <span class="live-pulse-dot"></span>
+              <span>100m × 100m Field • Sink (50, 150)</span>
+            </div>
+            <div class="viewport-pill muted" id="viewport-fps-chip">
+              <span>60 FPS</span>
+            </div>
           </div>
 
-          <!-- Dynamic Drag Coordinate HUD Badge -->
+          <!-- Dynamic Drag Coordinate Badge -->
           <div id="drag-coord-badge" class="drag-coord-badge" style="display: none;">
             <span>X: 00.0m | Y: 00.0m</span>
-          </div>
-
-          <!-- Top Viewport Badge & Legend -->
-          <div class="viewport-overlay-top">
-            <div class="viewport-badge">
-              <span class="live-pulse-dot"></span>
-              <span>100m × 100m SPATIAL FIELD • SINK (50, 150)</span>
-            </div>
-            <div class="viewport-chip" id="viewport-fps-chip">
-              <span>60 FPS • HARDWARE ACCELERATED</span>
-            </div>
           </div>
 
           <!-- Interactive 3D Node Tooltip -->
@@ -220,190 +194,214 @@
               <span class="tt-badge" id="tt-node-role">Member</span>
             </div>
             <div class="tt-body">
-              <div class="tt-row"><span>Position:</span> <b id="tt-node-pos">(0.0, 0.0)</b></div>
-              <div class="tt-row"><span>Battery:</span> <b id="tt-node-battery">100% (0.500 J)</b></div>
-              <div class="tt-row"><span>Distance to Sink:</span> <b id="tt-node-dist">0.0 m</b></div>
-              <div class="tt-row"><span>Sensing Disk:</span> <b id="tt-node-rs">Rs = 15m</b></div>
+              <div class="tt-row"><span>Position</span> <b id="tt-node-pos">(0.0, 0.0)</b></div>
+              <div class="tt-row"><span>Battery</span> <b id="tt-node-battery">100% (0.500 J)</b></div>
+              <div class="tt-row"><span>To Sink</span> <b id="tt-node-dist">0.0 m</b></div>
+              <div class="tt-row"><span>Radius</span> <b id="tt-node-rs">Rs = 15m</b></div>
             </div>
           </div>
 
-          <!-- Bottom Camera Controls -->
-          <div class="viewport-controls-bar">
-            <button class="btn-ctrl active" id="btn-cam-iso" onclick="setCameraView('iso')" data-explain="cam-iso">Perspective</button>
-            <button class="btn-ctrl" id="btn-cam-top" onclick="setCameraView('top')" data-explain="cam-top">Top-Down</button>
-            <button class="btn-ctrl" id="btn-cam-sink" onclick="setCameraView('sink')" data-explain="cam-sink">Sink View</button>
-            <div class="ctrl-separator"></div>
-            <button class="btn-ctrl" id="btn-toggle-orbit" onclick="toggleOrbitCam()" data-explain="toggle-orbit">
-              <span id="orbit-cam-icon">↻</span> 360° Motion
-            </button>
-            <button class="btn-ctrl active" id="btn-toggle-bubbles" onclick="toggleSensingBubbles()" data-explain="toggle-bubbles">
-              <span>Disk Bubbles</span>
-            </button>
+          <!-- Bottom Floating Toolbars (Left: Edit Tools, Right: Camera) -->
+          <div class="viewport-bottom-bar">
+            <div class="viewport-toolbar" id="viewport-toolbar" data-explain="viewport-toolbar">
+              <button class="tool-btn active" id="btn-tool-inspect" title="Inspect & Orbit">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Inspect</span>
+              </button>
+              <button class="tool-btn" id="btn-tool-drag" title="Drag Sensor Nodes">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+                <span>Move</span>
+              </button>
+              <button class="tool-btn" id="btn-tool-inject" title="Click Ground to Add Node">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                <span>Add</span>
+              </button>
+              <button class="tool-btn" id="btn-tool-delete" title="Click Sensor to Remove">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+                <span>Remove</span>
+              </button>
+            </div>
+
+            <div class="viewport-controls-bar">
+              <button class="btn-ctrl active" id="btn-cam-iso" onclick="setCameraView('iso')" data-explain="cam-iso">3D</button>
+              <button class="btn-ctrl" id="btn-cam-top" onclick="setCameraView('top')" data-explain="cam-top">Top</button>
+              <button class="btn-ctrl" id="btn-cam-sink" onclick="setCameraView('sink')" data-explain="cam-sink">Sink</button>
+              <div class="ctrl-separator"></div>
+              <button class="btn-ctrl" id="btn-toggle-orbit" onclick="toggleOrbitCam()" data-explain="toggle-orbit">
+                <span id="orbit-cam-icon">↻</span> Orbit
+              </button>
+              <button class="btn-ctrl active" id="btn-toggle-bubbles" onclick="toggleSensingBubbles()" data-explain="toggle-bubbles">
+                <span>Disks</span>
+              </button>
+              <button class="btn-ctrl" id="btn-toggle-ghosts" onclick="toggleInitialGhosts()" title="Show initial random positions and movement paths">
+                <span>Ghosts</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Right Control Sidebar -->
-        <aside class="glass-panel sim-sidebar" data-tilt>
-          <div class="sidebar-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            <span>Simulation Parameters</span>
-          </div>
+        <!-- Clean Progressive Control Dock -->
+        <aside class="glass-panel sim-sidebar">
 
-          <div class="control-group">
-            <div class="control-label">
-              <span>Benchmark Deployment Scenario</span>
+          <!-- 1. Quick Simulation Controls (Always Visible) -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-header">
+              <span class="section-eyebrow">Quick Simulation</span>
+              <button class="btn-text-reset" id="btn-reset-deployment" data-explain="btn-reset-deployment" title="Reset to random initial drop">
+                Reset Field
+              </button>
             </div>
-            <select id="select-preset" class="form-select" data-explain="preset-select">
-              <option value="s1">Scenario 1: Sparse Grid (N=30, Rs=10m)</option>
-              <option value="s2" selected>Scenario 2: Standard Benchmark (N=50, Rs=15m)</option>
-              <option value="s3">Scenario 3: High Density Cluster (N=80, Rs=12m)</option>
-              <option value="s4">Scenario 4: Extended Network Array (N=100, Rs=15m)</option>
-            </select>
-          </div>
 
-          <div class="control-group">
-            <div class="control-label">
-              <span>Terrain Constraints & Obstacles</span>
+            <div class="control-group">
+              <label class="control-label" for="select-algorithm">
+                <span>Phase 1: Coverage Optimizer</span>
+              </label>
+              <select id="select-algorithm" class="form-select" data-explain="algo-select">
+                <option value="ea-vvf-mopso" selected>EA-VVF-MOPSO (Proposed)</option>
+                <option value="vfa">Virtual Force (VFA)</option>
+                <option value="pso">Particle Swarm (PSO)</option>
+                <option value="ga">Genetic Algorithm (GA)</option>
+                <option value="voronoi">Centroidal Voronoi</option>
+                <option value="mopso">Standard MOPSO</option>
+              </select>
             </div>
-            <select id="select-obstacle-preset" class="form-select" data-explain="obstacle-preset-select">
-              <option value="none" selected>None (Open Uniform 100m × 100m)</option>
-              <option value="central-lake">Preset 1: Central Hazard / Lake (40–60m)</option>
-              <option value="dual-walls">Preset 2: Dual Facility Structural Walls</option>
-              <option value="corner-zones">Preset 3: Perimeter Water Basins</option>
-            </select>
-          </div>
 
-          <div class="control-group">
-            <div class="control-label">
-              <span>Mission Targets & POI Tracking</span>
-              <span id="poi-status-badge" class="badge-mini badge-cyan">Inactive</span>
-            </div>
-            <select id="select-poi-preset" class="form-select" data-explain="poi-preset-select">
-              <option value="none" selected>None (Uniform Field Coverage)</option>
-              <option value="high-value-assets">Preset 1: Static High-Value Asset Hubs (3 POIs)</option>
-              <option value="perimeter-patrol">Preset 2: Mobile Perimeter Intruders (2 Moving)</option>
-              <option value="dynamic-convoy">Preset 3: Cross-Field Dynamic Convoy (3 Units)</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Sleep/Wake Duty-Cycle</span>
-              <span id="duty-cycle-badge" class="badge-mini badge-cyan">100% Active</span>
-            </div>
-            <select id="select-duty-cycle" class="form-select" data-explain="duty-cycle-select">
-              <option value="none" selected>Continuous 100% Active (Baseline)</option>
-              <option value="adaptive-redundancy">Preset 1: Adaptive Redundancy Sleep Scheduling</option>
-              <option value="harvesting-duty-cycle">Preset 2: Sleep with Ambient Solar Harvesting (+0.15mJ)</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Optimization Algorithm</span>
-            </div>
-            <select id="select-algorithm" class="form-select" data-explain="algo-select">
-              <option value="ea-vvf-mopso" selected>EA-VVF-MOPSO (Energy-Aware Proposed)</option>
-              <option value="vfa">Virtual Force Algorithm (VFA)</option>
-              <option value="pso">Particle Swarm Optimization (PSO)</option>
-              <option value="ga">Genetic Algorithm (GA)</option>
-              <option value="voronoi">Centroidal Voronoi Tessellation</option>
-              <option value="mopso">Standard MOPSO</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Sensor Nodes (N)</span>
-              <span class="control-val" id="val-nodes">50</span>
-            </div>
-            <input type="range" id="slider-nodes" min="15" max="150" value="50" step="5" data-explain="slider-nodes" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Sensing Radius (Rs)</span>
-              <span class="control-val" id="val-rs">15m</span>
-            </div>
-            <input type="range" id="slider-rs" min="8" max="30" value="15" step="1" data-explain="slider-rs" />
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Communication Radius (Rc)</span>
-              <span class="control-val" id="val-rc">30m</span>
-            </div>
-            <input type="range" id="slider-rc" min="15" max="60" value="30" step="1" data-explain="slider-rc" />
-          </div>
-
-          <hr class="section-divider" />
-
-          <!-- Channel Impairment & Cyber-Physical Faults -->
-          <div class="step-label" style="color: #FDA4AF; letter-spacing: 0.08em;">FAULT INJECTION & CHANNEL IMPAIRMENTS</div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>RF Jammer & Interference</span>
-              <span id="jammer-badge" class="badge-mini badge-cyan">Off</span>
-            </div>
-            <select id="select-jammer-preset" class="form-select" data-explain="jammer-preset-select">
-              <option value="none" selected>None (Clean Spectrum)</option>
-              <option value="central-jammer">Preset 1: Central High-Power Jammer (R=22m)</option>
-              <option value="dual-jammers">Preset 2: Dual Cross-Corridor Jammers</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <div class="control-label">
-              <span>Path Loss Exponent (α)</span>
-              <span class="control-val" id="val-path-loss">2.0 (Free Space)</span>
-            </div>
-            <input type="range" id="slider-path-loss" min="2.0" max="4.0" value="2.0" step="0.1" data-explain="slider-path-loss" />
-          </div>
-
-          <div class="control-group" style="margin-top: 0.35rem; margin-bottom: 0.5rem;">
-            <button class="btn-secondary btn-emp-blast" id="btn-trigger-emp" data-explain="btn-trigger-emp">
-              <span class="pulse-warning-dot"></span>
-              <span>Trigger Regional EMP Blast</span>
+            <button class="btn-primary-glow" id="btn-run-optimization" data-explain="btn-run-opt">
+              <span>1. Optimize Coverage</span>
             </button>
+
+            <div class="control-group" style="margin-top: 0.9rem;">
+              <label class="control-label" for="select-routing-proto">
+                <span>Phase 2: Routing Protocol</span>
+              </label>
+              <select id="select-routing-proto" class="form-select" data-explain="routing-proto-select">
+                <option value="hybrid" selected>Hybrid LEACH-PEGASIS</option>
+                <option value="pegasis">PEGASIS (Chain)</option>
+                <option value="leach">LEACH (Clusters)</option>
+              </select>
+            </div>
+
+            <button class="btn-primary-glow btn-routing" id="btn-start-routing" data-explain="btn-start-routing">
+              <span>2. Run Routing Stream</span>
+            </button>
+
+            <div id="routing-live-status-badge" style="display: none;">
+              <span id="routing-live-round-text">Round 0 / 1000</span> • <span id="routing-live-alive-text">50/50 Alive</span>
+            </div>
           </div>
 
-          <hr class="section-divider" />
+          <!-- 2. Field & Radio Parameters -->
+          <details class="sidebar-accordion" open>
+            <summary class="accordion-trigger">
+              <span>Network &amp; Radio Setup</span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <div class="control-group">
+                <div class="control-label"><span>Scenario Preset</span></div>
+                <select id="select-preset" class="form-select" data-explain="preset-select">
+                  <option value="s1">Sparse Grid (N=30, Rs=10m)</option>
+                  <option value="s2" selected>Standard Benchmark (N=50, Rs=15m)</option>
+                  <option value="s3">High Density (N=80, Rs=12m)</option>
+                  <option value="s4">Extended Array (N=100, Rs=15m)</option>
+                </select>
+              </div>
 
-          <!-- Phase 1: Spatial Repositioning -->
-          <div class="step-label">PHASE 1: SPATIAL OPTIMIZATION</div>
-          <button class="btn-primary-glow" id="btn-run-optimization" data-explain="btn-run-opt">
-            <span>Execute Spatial Repositioning</span>
-          </button>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Sensor Nodes (N)</span>
+                  <span class="control-val" id="val-nodes">50</span>
+                </div>
+                <input type="range" id="slider-nodes" min="15" max="150" value="50" step="5" data-explain="slider-nodes" />
+              </div>
 
-          <!-- Phase 2: Multi-Hop Routing -->
-          <div class="step-label step-label-emerald">PHASE 2: DATA ROUTING DYNAMICS</div>
-          <div class="control-group" style="margin-bottom: 0.5rem;">
-            <select id="select-routing-proto" class="form-select" data-explain="routing-proto-select">
-              <option value="hybrid" selected>Hybrid LEACH-PEGASIS Protocol</option>
-              <option value="pegasis">PEGASIS Protocol (Chain Hop)</option>
-              <option value="leach">LEACH Protocol (Direct Cluster Relay)</option>
-            </select>
-          </div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Sensing Radius (Rs)</span>
+                  <span class="control-val" id="val-rs">15m</span>
+                </div>
+                <input type="range" id="slider-rs" min="8" max="30" value="15" step="1" data-explain="slider-rs" />
+              </div>
 
-          <button class="btn-primary-glow btn-routing" id="btn-start-routing" data-explain="btn-start-routing">
-            <span>Start Multi-Hop Packet Stream</span>
-          </button>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Comm Radius (Rc)</span>
+                  <span class="control-val" id="val-rc">30m</span>
+                </div>
+                <input type="range" id="slider-rc" min="15" max="60" value="30" step="1" data-explain="slider-rc" />
+              </div>
+            </div>
+          </details>
 
-          <div id="routing-live-status-badge" style="display: none;">
-            <span id="routing-live-round-text">Round 0 / 1000</span> • <span id="routing-live-alive-text">50/50 Alive</span>
-          </div>
+          <!-- 3. Environment & Fault Injection (Collapsed by Default for Cleanliness) -->
+          <details class="sidebar-accordion">
+            <summary class="accordion-trigger">
+              <span>Environment &amp; Faults</span>
+              <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="accordion-body">
+              <div class="control-group">
+                <div class="control-label"><span>Terrain Obstacles</span></div>
+                <select id="select-obstacle-preset" class="form-select" data-explain="obstacle-preset-select">
+                  <option value="none" selected>None (Open Field)</option>
+                  <option value="central-lake">Central Hazard / Lake</option>
+                  <option value="dual-walls">Dual Facility Walls</option>
+                  <option value="corner-zones">Perimeter Water Basins</option>
+                </select>
+              </div>
 
-          <hr class="section-divider" />
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Mission POIs</span>
+                  <span id="poi-status-badge" class="badge-mini badge-cyan">Off</span>
+                </div>
+                <select id="select-poi-preset" class="form-select" data-explain="poi-preset-select">
+                  <option value="none" selected>None (Uniform Coverage)</option>
+                  <option value="high-value-assets">Static Asset Hubs (3 POIs)</option>
+                  <option value="perimeter-patrol">Moving Intruders (2 Units)</option>
+                  <option value="dynamic-convoy">Dynamic Convoy (3 Units)</option>
+                </select>
+              </div>
 
-          <button class="btn-secondary" id="btn-reset-deployment" data-explain="btn-reset-deployment">
-            <span>Reset to Initial Distribution</span>
-          </button>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Duty Cycle</span>
+                  <span id="duty-cycle-badge" class="badge-mini badge-cyan">100%</span>
+                </div>
+                <select id="select-duty-cycle" class="form-select" data-explain="duty-cycle-select">
+                  <option value="none" selected>Continuous 100% Active</option>
+                  <option value="adaptive-redundancy">Adaptive Redundancy Sleep</option>
+                  <option value="harvesting-duty-cycle">Solar Harvesting (+0.15mJ)</option>
+                </select>
+              </div>
 
-          <div class="helper-text">
-            <span>Phase 1: Reposition sensor coordinates to optimize coverage and eliminate holes.</span>
-            <span>Phase 2: Stream packet payloads to Base Station (50, 150) under first-order radio energy constraints.</span>
-          </div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>RF Jammer</span>
+                  <span id="jammer-badge" class="badge-mini badge-cyan">Off</span>
+                </div>
+                <select id="select-jammer-preset" class="form-select" data-explain="jammer-preset-select">
+                  <option value="none" selected>None (Clean Spectrum)</option>
+                  <option value="central-jammer">Central Jammer (R=22m)</option>
+                  <option value="dual-jammers">Dual Corridor Jammers</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Path Loss (α)</span>
+                  <span class="control-val" id="val-path-loss">2.0</span>
+                </div>
+                <input type="range" id="slider-path-loss" min="2.0" max="4.0" value="2.0" step="0.1" data-explain="slider-path-loss" />
+              </div>
+
+              <button class="btn-secondary btn-emp-blast" id="btn-trigger-emp" data-explain="btn-trigger-emp">
+                <span class="pulse-warning-dot"></span>
+                <span>Trigger Regional EMP Blast</span>
+              </button>
+            </div>
+          </details>
+
         </aside>
       </div>
     </section>
@@ -412,32 +410,35 @@
     <section class="tab-view" id="view-2d-grid">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Vectorized Coverage Matrix & Voronoi Partitions</h2>
-          <p class="section-subtitle">Real-time analytical evaluation of sensing multiplicity matrices and planar polygonal Voronoi tessellations.</p>
+          <h2 class="section-title">Coverage Heatmap &amp; Voronoi Partitions</h2>
+          <p class="section-subtitle">2D spatial analysis showing uncovered holes, ideal single coverage, and Voronoi cell boundaries.</p>
         </div>
       </div>
 
       <div class="dual-canvas-grid">
-        <div class="glass-panel canvas-card glass-panel-cyan" data-tilt>
+        <div class="glass-panel canvas-card">
           <h3 class="card-heading">
             <span>Coverage Multiplicity Heatmap</span>
-            <span class="card-caption">Grid Resolution: 1.0m</span>
+            <span class="card-caption">1.0m Grid</span>
           </h3>
-          <p class="card-description">
-            Dark = Blindspot (0x) • Cyan = Single Ideal Coverage (1x) • Emerald = Double Overlap (2x) • Amber/Rose = High Redundancy (3x+)
-          </p>
+          <div class="legend-pills">
+            <span class="legend-pill"><i class="sw sw-dark"></i> Hole (0x)</span>
+            <span class="legend-pill"><i class="sw sw-cyan"></i> Ideal (1x)</span>
+            <span class="legend-pill"><i class="sw sw-emerald"></i> Overlap (2x)</span>
+            <span class="legend-pill"><i class="sw sw-amber"></i> Dense (3x+)</span>
+          </div>
           <div class="canvas-container">
             <canvas id="heatmap-canvas" class="display-canvas" width="400" height="380"></canvas>
           </div>
         </div>
 
-        <div class="glass-panel canvas-card glass-panel-purple" data-tilt>
+        <div class="glass-panel canvas-card">
           <h3 class="card-heading">
-            <span>Bounded Voronoi Cell Partition</span>
-            <span class="card-caption">Planar Tessellation</span>
+            <span>Bounded Voronoi Partition</span>
+            <span class="card-caption">Planar Cells</span>
           </h3>
           <p class="card-description">
-            Convex polygon partitions identifying localized sensor territory density and frontier boundary holes.
+            Each polygon shows the region closest to one sensor, helping spot crowded clusters and boundary gaps.
           </p>
           <div class="canvas-container">
             <canvas id="voronoi-canvas" class="display-canvas" width="400" height="380"></canvas>
@@ -450,19 +451,16 @@
     <section class="tab-view" id="view-routing">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Protocol Benchmark & Lifecycle Telemetry</h2>
-          <p class="section-subtitle">Comparative 1000-round operational lifetime, Cluster Head rotation, and residual energy dissipation.</p>
+          <h2 class="section-title">Routing Protocols &amp; Benchmark</h2>
+          <p class="section-subtitle">Compare LEACH, PEGASIS, and Hybrid LEACH–PEGASIS across 1000 operational rounds.</p>
         </div>
       </div>
 
-      <!-- Live Interactive Routing Dashboard Controls -->
-      <div class="glass-panel routing-control-banner" data-tilt>
+      <div class="glass-panel routing-control-banner">
         <div class="banner-flex">
           <div>
-            <h3 class="banner-heading">Interactive Packet Flow & Telemetry Inspector</h3>
-            <p class="banner-subtext">
-              Execute multi-round telemetry cycles to evaluate Cluster Head dissipation versus daisy-chain forwarding.
-            </p>
+            <h3 class="banner-heading">Live Routing Telemetry</h3>
+            <p class="banner-subtext">Run a 1000-round packet simulation to watch node survival and battery decay.</p>
           </div>
 
           <div class="banner-actions">
@@ -472,41 +470,40 @@
               <option value="leach">LEACH Protocol</option>
             </select>
 
-            <button class="btn-primary-glow btn-routing" id="btn-run-routing-tab" data-explain="btn-run-routing-tab">
-              <span>Execute Routing Cycle</span>
+            <button class="btn-primary-glow btn-routing" id="btn-run-routing-tab" style="width: auto;" data-explain="btn-run-routing-tab">
+              <span>Run Routing</span>
             </button>
 
-            <button class="btn-secondary" id="btn-reset-routing-tab" data-explain="btn-reset-routing-tab">
-              <span>Reset Energy States</span>
+            <button class="btn-secondary" id="btn-reset-routing-tab" style="width: auto;" data-explain="btn-reset-routing-tab">
+              <span>Reset</span>
             </button>
           </div>
         </div>
 
-        <!-- Live Telemetry Counters -->
         <div class="telemetry-grid">
           <div class="telemetry-tile">
-            <div class="telemetry-label">OPERATIONAL ROUND</div>
+            <div class="telemetry-label">ROUND</div>
             <div id="telemetry-round" class="telemetry-value text-cyan">Round 0 / 1000</div>
           </div>
           <div class="telemetry-tile">
-            <div class="telemetry-label">ACTIVE SENSORS (ALIVE)</div>
+            <div class="telemetry-label">ALIVE NODES</div>
             <div id="telemetry-alive" class="telemetry-value text-emerald">50 / 50 Alive</div>
           </div>
           <div class="telemetry-tile">
-            <div class="telemetry-label">AVERAGE RESIDUAL BATTERY</div>
+            <div class="telemetry-label">AVG BATTERY</div>
             <div id="telemetry-energy" class="telemetry-value text-amber">0.5000 J (100%)</div>
           </div>
           <div class="telemetry-tile">
-            <div class="telemetry-label">PACKETS RECEIVED AT SINK</div>
+            <div class="telemetry-label">PACKETS DELIVERED</div>
             <div id="telemetry-packets" class="telemetry-value text-purple">0 Packets</div>
           </div>
         </div>
       </div>
 
       <div class="routing-charts-grid">
-        <div class="glass-panel chart-card glass-panel-emerald" data-tilt>
+        <div class="glass-panel chart-card">
           <h3 class="card-heading">
-            <span>Network Lifetime: Active Nodes vs. Rounds</span>
+            <span>Alive Nodes vs. Rounds</span>
             <span class="card-caption">N=50, E0=0.5J</span>
           </h3>
           <div class="chart-wrapper">
@@ -514,9 +511,9 @@
           </div>
         </div>
 
-        <div class="glass-panel chart-card glass-panel-cyan" data-tilt>
+        <div class="glass-panel chart-card">
           <h3 class="card-heading">
-            <span>Residual Energy Decay vs. Rounds</span>
+            <span>Residual Energy vs. Rounds</span>
             <span class="card-caption">Joules / Node</span>
           </h3>
           <div class="chart-wrapper">
@@ -524,9 +521,9 @@
           </div>
         </div>
 
-        <div class="glass-panel chart-card glass-panel-purple" data-tilt>
+        <div class="glass-panel chart-card">
           <h3 class="card-heading">
-            <span>Multi-Objective Algorithm Radar</span>
+            <span>Algorithm Trade-off Radar</span>
             <span class="card-caption" id="radar-active-algo-caption">EA-VVF-MOPSO vs. Selected</span>
           </h3>
           <div class="chart-wrapper">
@@ -535,25 +532,24 @@
         </div>
       </div>
 
-      <!-- Algorithmic Optimization & Mobility Energy Table -->
       <div class="glass-panel data-table-card">
         <h3 class="card-heading" style="margin-bottom: 0.85rem;">
-          <span>Spatial Placement Algorithms: Empirical Benchmark Comparison</span>
-          <span class="card-caption">100m × 100m Field • N=50 Nodes</span>
+          <span>Coverage Optimization Benchmark (Click any row to compare)</span>
+          <span class="card-caption">100m × 100m • N=50</span>
         </h3>
         <div class="table-responsive">
           <table class="glass-table">
             <thead>
               <tr>
-                <th>Optimization Algorithm</th>
-                <th>Coverage (CR)</th>
-                <th>Overlap (OR)</th>
-                <th>Displacement</th>
-                <th>Relocation Energy</th>
-                <th>Retained Initial E0</th>
-                <th>Downstream FND</th>
-                <th>HND (50% Alive)</th>
-                <th>Assessment</th>
+                <th>Algorithm</th>
+                <th>Coverage</th>
+                <th>Overlap</th>
+                <th>Total Move</th>
+                <th>Move Energy</th>
+                <th>Retained E0</th>
+                <th>FND</th>
+                <th>HND</th>
+                <th>Summary</th>
               </tr>
             </thead>
             <tbody>
@@ -563,10 +559,10 @@
                 <td>81.65%</td>
                 <td>0.0 m</td>
                 <td>0.000 J</td>
-                <td>100.0% (0.500 J)</td>
+                <td>100.0%</td>
                 <td>Round 204</td>
                 <td>Round 439</td>
-                <td><span class="status-muted">Unoptimized Baseline</span></td>
+                <td><span class="status-muted">Baseline</span></td>
               </tr>
               <tr class="clickable-algo-row" data-algo="pso" title="Click to compare in Radar Chart">
                 <td><span class="badge-tag badge-pegasis">Standard PSO</span></td>
@@ -574,21 +570,21 @@
                 <td>84.86%</td>
                 <td>2,644.4 m</td>
                 <td>13.222 J</td>
-                <td>47.1% (0.235 J)</td>
+                <td>47.1%</td>
                 <td>Round 175</td>
                 <td>Round 424</td>
-                <td><span class="status-rose">High Mobility Penalty</span></td>
+                <td><span class="status-rose">High Move Cost</span></td>
               </tr>
               <tr class="clickable-algo-row" data-algo="ga" title="Click to compare in Radar Chart">
-                <td><span class="badge-tag badge-purple">Genetic Algorithm (GA)</span></td>
+                <td><span class="badge-tag badge-purple">Genetic Algorithm</span></td>
                 <td>99.98%</td>
                 <td>81.89%</td>
                 <td>2,865.4 m</td>
                 <td>14.327 J</td>
-                <td>42.7% (0.213 J)</td>
+                <td>42.7%</td>
                 <td>Round 275</td>
                 <td>Round 649</td>
-                <td><span class="status-amber">Excessive Relocation</span></td>
+                <td><span class="status-amber">Excessive Move</span></td>
               </tr>
               <tr class="clickable-algo-row" data-algo="vfa" title="Click to compare in Radar Chart">
                 <td><span class="badge-tag badge-amber">Virtual Force (VFA)</span></td>
@@ -596,10 +592,10 @@
                 <td>96.65%</td>
                 <td>475.1 m</td>
                 <td>2.375 J</td>
-                <td>90.5% (0.452 J)</td>
+                <td>90.5%</td>
                 <td>Round 449</td>
                 <td>Round 575</td>
-                <td><span class="status-amber">Elevated Overlap</span></td>
+                <td><span class="status-amber">High Overlap</span></td>
               </tr>
               <tr class="clickable-algo-row" data-algo="voronoi" title="Click to compare in Radar Chart">
                 <td><span class="badge-tag badge-subtle">Centroidal Voronoi</span></td>
@@ -607,10 +603,10 @@
                 <td>62.16%</td>
                 <td>2,681.6 m</td>
                 <td>13.408 J</td>
-                <td>46.4% (0.232 J)</td>
+                <td>46.4%</td>
                 <td>Round 640</td>
                 <td>Round 725</td>
-                <td><span class="status-rose">Boundary Contraction</span></td>
+                <td><span class="status-rose">Shrinks Field</span></td>
               </tr>
               <tr class="clickable-algo-row" data-algo="mopso" title="Click to compare in Radar Chart">
                 <td><span class="badge-tag badge-cyan">Standard MOPSO</span></td>
@@ -618,21 +614,21 @@
                 <td>67.46%</td>
                 <td>2,227.2 m</td>
                 <td>11.136 J</td>
-                <td>55.4% (0.277 J)</td>
+                <td>55.4%</td>
                 <td>Round 287</td>
                 <td>Round 597</td>
-                <td><span class="status-amber">Moderate Displacement</span></td>
+                <td><span class="status-amber">Moderate Move</span></td>
               </tr>
               <tr class="clickable-algo-row highlight-row active-row" data-algo="ea-vvf-mopso" title="Click to compare in Radar Chart">
                 <td><span class="badge-tag badge-hybrid">EA-VVF-MOPSO (Proposed)</span></td>
-                <td><b>96.97%</b></td>
-                <td><b>76.43%</b></td>
-                <td><b>259.8 m</b></td>
-                <td><b>1.299 J</b></td>
-                <td><b>94.8% (0.474 J)</b></td>
+                <td><b>98.72%</b></td>
+                <td><b>75.95%</b></td>
+                <td><b>252.8 m</b></td>
+                <td><b>1.264 J</b></td>
+                <td><b>94.9%</b></td>
                 <td><b>Round 275</b></td>
-                <td><b>Round 674</b></td>
-                <td><span class="status-emerald">Optimal Pareto Compromise</span></td>
+                <td><b>Round 524</b></td>
+                <td><span class="status-emerald">Best Balance</span></td>
               </tr>
             </tbody>
           </table>
@@ -640,18 +636,18 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 4: CODEBASE EXPLORER ================= -->
+    <!-- ================= VIEW 4: SOURCE CODE ================= -->
     <section class="tab-view" id="view-code">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Source Code Architecture</h2>
-          <p class="section-subtitle">Modular Python simulation modules implementing vector evaluation, virtual force dynamics, and hybrid clustering.</p>
+          <h2 class="section-title">Algorithm Source Explorer</h2>
+          <p class="section-subtitle">Inspect the core Python modules powering coverage evaluation, Voronoi analysis, and routing.</p>
         </div>
       </div>
 
       <div class="glass-panel code-explorer-grid">
         <div class="file-tree-sidebar">
-          <div class="sidebar-category">CORE ALGORITHMS (src/)</div>
+          <div class="sidebar-category">MODULES (src/)</div>
           <div class="file-item active" data-file="sensor.py" onclick="viewCodeFile('sensor.py')">
             <span>sensor.py</span>
           </div>
@@ -681,60 +677,56 @@
     <section class="tab-view" id="view-theory">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Theoretical Formulation & Mathematical Model</h2>
-          <p class="section-subtitle">Multi-objective Pareto vector, energy-aware displacement constraints, and first-order radio dissipation equations.</p>
+          <h2 class="section-title">How It Works: Theory &amp; Equations</h2>
+          <p class="section-subtitle">Plain-language overview of EA-VVF-MOPSO coverage optimization and Hybrid LEACH–PEGASIS routing.</p>
         </div>
       </div>
 
-      <!-- Executive Problem Formulation -->
       <div class="executive-summary-card">
-        <h3 class="summary-heading">System Problem Formulation</h3>
+        <h3 class="summary-heading">Why Two-Phase Optimization Matters</h3>
         <p class="summary-text">
-          Random sensor deployment in wireless sensor networks inevitably produces non-uniform spatial topologies, manifesting as high-density clusters (redundant sensing overlap) and unmonitored coverage holes. While mobile sensor actuators can theoretically reposition nodes into regular lattices, unconstrained physical relocation rapidly depletes onboard electrochemical batteries (typically E0 = 0.50 Joules).
+          When sensors are dropped randomly, some spots get crowded with overlapping nodes while other spots remain blind. Moving sensors fixes those gaps, but moving too far drains their small 0.50 J batteries before data collection even starts.
         </p>
         <p class="summary-text">
-          <b>EA-VVF-MOPSO</b> addresses this trade-off by coupling Multi-Objective Particle Swarm Optimization with bounded Voronoi territory guidance and Virtual Force repulsion. An <i>Energy-Aware Controller</i> enforces zero-mobility barriers on energy-depleted nodes, preserving power for mission-critical downstream packet forwarding under the <b>Hybrid LEACH-PEGASIS</b> protocol.
+          <b>EA-VVF-MOPSO</b> solves this by combining Voronoi hole detection, Virtual Force push/pull adjustments, and an Energy-Aware lock that stops low-battery sensors from moving. Then, <b>Hybrid LEACH–PEGASIS</b> takes over to route packets via short intra-cluster chains and multi-hop Cluster Head relays.
         </p>
       </div>
 
       <div class="theory-grid">
-        <div class="glass-panel theory-card glass-panel-cyan" data-tilt>
-          <h3 class="card-heading">Multi-Objective Fitness Vector</h3>
+        <div class="glass-panel theory-card">
+          <h3 class="card-heading">Multi-Objective Fitness</h3>
           <p class="card-body-text">
-            The optimization objective maps a multi-criteria vector balancing coverage quality against actuator displacement energy:
+            Each candidate layout is scored on coverage, overlap, holes, remaining battery, connectivity, and movement distance:
           </p>
           <div class="formula-block">
-            max F = [ w_C · CR - w_O · OR - w_H · HR + w_E · E_res + w_K · K_conn - w_M · M_cost ]
+            max F = w_C·CR - w_O·OR - w_H·HR + w_E·E_res + w_K·K_conn - w_M·M_cost
           </div>
           <p class="card-body-text">
-            Non-dominated candidate solutions are sorted into a Pareto archive using crowding-distance truncation to preserve diversity across the objective frontier.
+            Balanced solutions are kept in a Pareto archive so no single goal (like coverage) destroys another (like battery).
           </p>
         </div>
 
-        <div class="glass-panel theory-card glass-panel-purple" data-tilt>
-          <h3 class="card-heading">First-Order Radio Energy Dissipation</h3>
+        <div class="glass-panel theory-card">
+          <h3 class="card-heading">Radio Energy Model</h3>
           <p class="card-body-text">
-            Energy dissipation per k-bit transmission over distance d follows the Heinzelman free-space and multipath model:
+            Sending a k-bit packet over distance d follows the free-space (d²) and multipath (d⁴) radio model:
           </p>
           <div class="formula-block">
-            E_tx(k, d) = k · E_elec + (d &lt; d0 ? k · &epsilon;_fs · d² : k · &epsilon;_mp · d⁴)
+            E_tx(k, d) = k·E_elec + (d &lt; d0 ? k·ε_fs·d² : k·ε_mp·d⁴)
           </div>
           <p class="card-body-text">
-            Where cross-over threshold d0 = sqrt(&epsilon;_fs / &epsilon;_mp) = 87.7m. Cluster Heads incur additional data aggregation dissipation EDA = 5 nJ/bit/signal.
+            Keeping hops shorter than d0 = 87.7m avoids the expensive d⁴ power penalty and dramatically extends network life.
           </p>
         </div>
       </div>
 
-      <!-- PDF Download Banner -->
-      <div class="glass-panel pdf-banner" data-tilt>
+      <div class="glass-panel pdf-banner">
         <div>
-          <h4 class="pdf-banner-title">WSN Coverage & Routing Master Technical Guide (PDF)</h4>
-          <p class="pdf-banner-desc">
-            Complete document containing comprehensive mathematical proofs, algorithm pseudocode, and benchmark results.
-          </p>
+          <h4 class="pdf-banner-title">Master Technical Guide (PDF)</h4>
+          <p class="pdf-banner-desc">Download the full specification with equations, pseudocode, and benchmarks.</p>
         </div>
         <a href="/WSN_Coverage_Optimization_Complete_Guide.pdf" download="WSN_Coverage_Optimization_Complete_Guide.pdf" class="btn-primary-glow" style="width: auto; padding: 0.65rem 1.3rem;">
-          <span>Download Master Guide PDF</span>
+          <span>Download Guide PDF</span>
         </a>
       </div>
     </section>
@@ -742,11 +734,11 @@
   </main>
 
   <footer class="app-footer">
-    <div>EA-VVF-MOPSO • Energy-Aware Adaptive WSN Coverage Optimization & Hybrid Multi-Hop Routing</div>
-    <div class="footer-meta">Spatial Dynamics & Protocol Analytics Laboratory</div>
+    <div>EA-VVF-MOPSO • Energy-Aware WSN Coverage &amp; Hybrid Routing Lab</div>
+    <div class="footer-meta">B.Tech CSE Minor Project</div>
   </footer>
 
-  <!-- Interactive Button & Control Explainer Popover -->
+  <!-- Interactive Explainer Popover -->
   <div id="control-explainer-popover" class="glass-control-explainer" aria-live="polite"></div>
 
   <!-- Notification Toast -->
