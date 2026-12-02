@@ -1,0 +1,502 @@
+\documentclass[BTech]{audiss}
+\usepackage{mathptmx}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{ptm}
+\renewcommand{\ttdefault}{ptm}
+\usepackage{t1enc}
+\usepackage{url}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{ifpdf}
+\ifpdf
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,plainpages=false,pdfpagelabels,breaklinks]{hyperref}
+\else
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue,citecolor=blue,plainpages=false,pdfpagelabels,linktocpage]{hyperref}
+\fi
+\usepackage{epstopdf}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{titlepage}
+\begin{singlespace}
+\centering
+\vspace*{0.6cm}
+
+{\bfseries\large MINOR PROJECT REPORT\\[0.6em]}
+{\normalfont\large On\\[0.6em]}
+{\Large\textbf{\textit{``Energy-Aware Adaptive Multi-Objective WSN Coverage Optimization (EA-VVF-MOPSO) and Hierarchical Routing''}}}\\[1.6em]
+
+{\small Submitted in partial fulfilment of the requirements for the award of\\[0.4em]
+\textbf{Bachelor of Technology (B.Tech)}\\[0.4em]
+In the department of\\[0.4em]
+\textbf{Computer Science \& Engineering}}\\[1.8em]
+
+\includegraphics[width=0.30\textwidth]{au.jpg}\\[1.8em]
+
+{\itshape Submitted by:}\\[0.6em]
+{\bfseries Mriganka Chakraborty (UG/02/BTCSE/2023/046)}\\[0.4em]
+{\bfseries Baibhab Das (UG/02/BTCSE/2023/047)}\\[0.4em]
+{\bfseries Arif Mohammed Khadim (UG/02/BTCSE/2023/109)}\\[0.4em]
+{\bfseries Ritesh Raj (UG/02/BTCSE/2023/086)}\\[2.0em]
+
+{\itshape Under the Guidance of}\\[0.5em]
+{\bfseries Mr. Victor Das}\\
+{(Assistant Professor-II, Dept. of CSE)}\\[2.8em]
+
+{\small \textbf{School of Engineering \& Technology}\\
+\textbf{ADAMAS UNIVERSITY, KOLKATA, WEST BENGAL}\\
+\textbf{Academic Session 2025--2026}}
+\end{singlespace}
+\end{titlepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Certificate
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\addcontentsline{toc}{chapter}{CERTIFICATE}
+\begin{center}
+{\Large \textbf{CERTIFICATE}}\\[1.2em]
+\end{center}
+
+\noindent
+This is to certify that the minor project report entitled \textit{``Energy-Aware Adaptive Multi-Objective WSN Coverage Optimization (EA-VVF-MOPSO) and Hierarchical Routing''}, submitted to the School of Engineering \& Technology (SOET), ADAMAS UNIVERSITY, KOLKATA in partial fulfilment for the completion of Semester -- 7\textsuperscript{th} of the degree of Bachelor of Technology in the department of Computer Science \& Engineering, is a record of bonafide work carried out by Mriganka Chakraborty (UG/02/BTCSE/2023/046), Baibhab Das (UG/02/BTCSE/2023/047), Arif Mohammed Khadim (UG/02/BTCSE/2023/109), and Ritesh Raj (UG/02/BTCSE/2023/086) under our guidance and supervision.
+
+\noindent
+All help received by us from various sources has been duly acknowledged. No part of this report has been submitted elsewhere for the award of any other degree or diploma.
+
+\vspace{2.5em}
+
+\begin{center}
+\rule{8cm}{0.4pt}\\
+{\textbf{Mr. Victor Das}}\\
+{(Assistant Professor-II, Dept. of CSE)}\\[2.5em]
+
+\rule{8cm}{0.4pt}\\
+{\textbf{Dr. Bodhi Chakraborty}}\\
+{(Project Coordinator)}\\[2.5em]
+
+\rule{8cm}{0.4pt}\\
+{\textbf{Dr. Sajal Saha}}\\
+{(Asso. Dean \& HOD, Dept. of CSE)}\\[1.5em]
+\end{center}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Acknowledgement
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+
+\begin{center}
+{\Large \textbf{ACKNOWLEDGEMENT}}\\[1.5em]
+\end{center}
+
+\noindent
+We would like to express our sincere gratitude and deep appreciation to our project supervisor, Mr. Victor Das (Assistant Professor-II, Dept. of CSE), for his constant guidance, helpful suggestions, and encouraging support throughout the planning and completion of this minor project.
+
+We extend our heartfelt thanks to Dr. Sajal Saha, Associate Dean \& Head of the Department of Computer Science \& Engineering, and to our Project Coordinator, Dr. Bodhi Chakraborty, for their valuable support, coordination, and academic encouragement.
+
+We also thank all the faculty members and technical staff of the Department of Computer Science \& Engineering, School of Engineering \& Technology, Adamas University, for providing the computing facilities and a supportive learning environment.
+
+Finally, we are deeply grateful to our parents, family members, and friends whose encouragement and cooperation kept us motivated throughout this work.
+
+\vspace{2.5em}
+\begin{flushright}
+Mriganka Chakraborty \\
+Baibhab Das \\
+Arif Mohammed Khadim \\
+Ritesh Raj \\
+Department of Computer Science \& Engineering \\
+Adamas University, Kolkata
+\end{flushright}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Declaration
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\addcontentsline{toc}{chapter}{DECLARATION}
+\begin{center}
+{\Large \textbf{DECLARATION}}\\[1.5em]
+\end{center}
+
+\noindent
+We, the undersigned, hereby declare that the project entitled \textit{``Energy-Aware Adaptive Multi-Objective WSN Coverage Optimization (EA-VVF-MOPSO) and Hierarchical Routing''}, submitted in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology in Computer Science \& Engineering at Adamas University, Kolkata, is an authentic record of our own work carried out under the supervision of our project guide.
+
+We further declare that the work presented in this report has not been submitted, in part or full, to any other university or institute for any degree or diploma.
+
+\vspace{4em}
+
+\begin{center}
+\begin{tabular}{cc}
+\rule{6.5cm}{0.4pt} & \rule{6.5cm}{0.4pt} \\
+\textbf{Mriganka Chakraborty} & \textbf{Baibhab Das} \\
+(UG/02/BTCSE/2023/046) & (UG/02/BTCSE/2023/047) \\[3em]
+\rule{6.5cm}{0.4pt} & \rule{6.5cm}{0.4pt} \\
+\textbf{Arif Mohammed Khadim} & \textbf{Ritesh Raj} \\
+(UG/02/BTCSE/2023/109) & (UG/02/BTCSE/2023/086) \\
+\end{tabular}
+\end{center}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Abstract
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\abstract
+\begin{singlespace}
+\noindent
+Wireless Sensor Networks (WSNs) are made up of many small, battery-powered sensor devices placed over an area to monitor conditions like temperature, motion, or pollution. Because these sensors often work in remote or hard-to-reach places, replacing their batteries is usually impossible. Therefore, a WSN faces two major challenges: placing the sensors so they cover the whole area without leaving blind spots or wasting battery on movement, and sending the collected data back to the main Base Station using as little battery power as possible.
+
+To solve both problems together, this project builds a complete two-phase framework. In Phase 1 (Deployment Optimization), we use EA-VVF-MOPSO (Energy-Aware Adaptive Voronoi--Virtual Force Multi-Objective Particle Swarm Optimization). It uses Voronoi geometry to spot uncovered gaps, Virtual Forces to gently push crowded sensors apart and pull them toward gaps, and an energy-aware controller that stops low-battery sensors from moving too far. In Phase 2 (Data Routing), we evaluate how well the optimized sensor layout works with hierarchical routing using Hybrid LEACH--PEGASIS. The Hybrid protocol selects Cluster Heads based on remaining battery, forms short local chains inside each cluster, and uses multi-hop forwarding between Cluster Heads to avoid costly long-distance transmissions.
+
+Experiments on a $100\text{ m} \times 100\text{ m}$ field with 50 sensor nodes show that EA-VVF-MOPSO raises area coverage from $94.57\%$ to $98.72\%$ (cutting coverage holes down to $1.28\%$) while using only $252.75\text{ m}$ of total node movement ($1.26\text{ J}$ total relocation energy), which is more than $10\times$ less movement energy than standard PSO or Genetic Algorithms. In downstream routing over 1000 rounds, Hybrid LEACH--PEGASIS keeps the network alive up to Round 863, compared to Round 282 for LEACH and Round 452 for PEGASIS. We also built an interactive 3D web workbench using Three.js, Chart.js, and Vite so anyone can visually explore the sensor field, Voronoi regions, and battery graphs in real time.
+
+\vspace{0.8em}
+\noindent \textbf{KEYWORDS:} Wireless Sensor Networks (WSNs), EA-VVF-MOPSO, Voronoi Diagram, Virtual Force, Coverage Optimization, Hybrid LEACH--PEGASIS, Network Lifetime, 3D Workbench.
+\end{singlespace}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Table of Contents, Lists of Tables and Figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{singlespace}
+\tableofcontents
+\thispagestyle{empty}
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\listoftables
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\vspace{1em}
+\listoffigures
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\endgroup
+\end{singlespace}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Abbreviations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\abbreviations
+
+\noindent 
+\begin{tabbing}
+xxxxxxxxxxxxxx \= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \kill
+\textbf{WSN}         \> Wireless Sensor Network \\
+\textbf{EA-VVF-MOPSO}\> Energy-Aware Adaptive Voronoi--Virtual Force MOPSO \\
+\textbf{MOPSO}       \> Multi-Objective Particle Swarm Optimization \\
+\textbf{PSO}         \> Particle Swarm Optimization \\
+\textbf{GA}          \> Genetic Algorithm \\
+\textbf{VFA}         \> Virtual Force Algorithm \\
+\textbf{LEACH}       \> Low-Energy Adaptive Clustering Hierarchy \\
+\textbf{PEGASIS}     \> Power-Efficient Gathering in Sensor Information Systems \\
+\textbf{CH}          \> Cluster Head \\
+\textbf{BS}          \> Base Station (Sink Node) \\
+\textbf{FND}         \> First Node Dead \\
+\textbf{HND}         \> Half of Nodes Dead \\
+\textbf{LND}         \> Last Node Dead \\
+\textbf{CR / OR / HR}\> Coverage Ratio / Overlap Ratio / Hole Ratio \\
+\textbf{AU / SOET}   \> Adamas University / School of Engineering \& Technology \\
+\end{tabbing}
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Notation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{\centerline{NOTATION}}
+\addcontentsline{toc}{chapter}{NOTATION}
+
+\begin{singlespace}
+\begin{tabbing}
+xxxxxxxxxxx \= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \kill
+\textbf{$N$}           \> Total number of sensor nodes ($N=50$) \\
+\textbf{$R_s$}         \> Sensing radius of each sensor ($15\text{ m}$) \\
+\textbf{$R_c$}         \> Communication radius of each sensor ($30\text{ m}$) \\
+\textbf{$E_0$}         \> Initial battery energy of each node ($0.5\text{ J}$) \\
+\textbf{$E_{elec}$}    \> Energy used by radio electronics per bit ($50\text{ nJ/bit}$) \\
+\textbf{$\epsilon_{fs}$}\> Free-space amplifier energy ($10\text{ pJ/bit/m}^2$) \\
+\textbf{$\epsilon_{mp}$}\> Multipath fading amplifier energy ($0.0013\text{ pJ/bit/m}^4$) \\
+\textbf{$E_{DA}$}      \> Data aggregation energy per bit ($5\text{ nJ/bit}$) \\
+\textbf{$d_0$}         \> Crossover distance threshold ($d_0 = \sqrt{\epsilon_{fs}/\epsilon_{mp}}$) \\
+\textbf{$d$}           \> Distance between sending and receiving nodes \\
+\textbf{$k$}           \> Data packet size in bits ($4000\text{ bits}$) \\
+\textbf{$c_{move}$}    \> Energy spent per meter of physical movement ($0.005\text{ J/m}$) \\
+\textbf{$r_{max}$}     \> Maximum simulation rounds ($1000$) \\
+\end{tabbing}
+\end{singlespace}
+
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 1: INTRODUCTION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{INTRODUCTION}
+\label{chap:intro}
+
+\section{Background}
+A Wireless Sensor Network (WSN) is a group of small, battery-powered sensor nodes spread across a field to measure real-world conditions such as heat, humidity, sound, or motion \cite{akyildiz2002wireless}. Each node contains a sensing unit, a small processor, a wireless radio, and a limited battery, making WSNs useful in smart farming, forest fire detection, smart cities, and industrial monitoring. Because these sensors are deployed in remote or hard-to-reach areas, replacing their batteries is usually impossible; once a node's battery runs out, it stops working and weakens area coverage.
+
+\section{Purpose of the Project}
+Most WSN studies focus on either sensor placement or data routing, yet both steps depend closely on each other. Random sensor scattering creates crowded overlaps in some spots and blind spots in others, while relocating nodes consumes battery power and long-range radio transmission drains batteries rapidly. This project unifies smart placement via EA-VVF-MOPSO and energy-efficient routing via Hybrid LEACH--PEGASIS into one framework.
+
+\section{Problem Statement}
+The two major challenges faced in Wireless Sensor Networks are coverage area quality and energy efficiency. When sensor nodes are deployed randomly over a target region, they rarely spread evenly: some areas end up with excessive overlap while others remain uncovered as blind spots or coverage holes. Fixing coverage requires relocating sensors, yet movement consumes valuable onboard battery. At the same time, wireless communication consumes energy exponentially with distance; if sensors transmit over long distances or handle heavy forwarding loads without checking remaining battery, nodes die early and shorten network lifetime.
+
+\section{Objectives}
+The main objectives of this minor project are: (1) to implement EA-VVF-MOPSO, a coverage optimizer that maximizes sensing area, reduces overlap and blind spots, and keeps physical movement energy low; (2) to compare EA-VVF-MOPSO against baselines including Random drop, PSO, GA, VFA, Centroidal Voronoi, and Standard MOPSO; (3) to connect the optimized layout to a Hybrid LEACH--PEGASIS routing engine and measure network lifetime (FND, HND, LND); and (4) to build an interactive 3D web workbench using Three.js and Chart.js to visualize coverage, Voronoi regions, and energy curves in real time.
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows. Chapter 2 presents a concise review of prior research in WSN coverage optimization and energy-efficient routing. Chapter 3 describes the simulated sensor field, coverage equations, and radio energy model. Chapter 4 explains the methodology, detailing how EA-VVF-MOPSO and Hybrid LEACH--PEGASIS work together and why they were combined. Chapter 5 presents the simulation results, benchmark tables, and visual plots, and Chapter 6 concludes the report with limitations and future scope.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 2: LITERATURE REVIEW
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{LITERATURE REVIEW}
+\label{chap:litreview}
+
+Research in Wireless Sensor Networks has extensively explored both sensor deployment optimization and energy-aware data routing to prolong network lifetime \cite{akyildiz2002wireless, alkaraki2004routing}. For spatial coverage improvement, geometric approaches such as Voronoi partitioning identify uncovered field gaps by inspecting cell boundaries \cite{wang2006movement}, while the Virtual Force Algorithm (VFA) treats sensors as charged particles that repel overlapping neighbors and attract toward uncovered holes \cite{zou2004sensor}, though VFA alone can get trapped in local optima. Population-based metaheuristics including Particle Swarm Optimization (PSO) \cite{kennedy1995particle}, Genetic Algorithms (GA), and Multi-Objective PSO (MOPSO) \cite{coello2004handling} achieve high area coverage by searching global layouts, yet they frequently incur excessive sensor movement distances that drain battery energy before communication begins. On the routing side, classical hierarchical protocols such as LEACH \cite{heinzelman2000energy} rotate Cluster Heads randomly to distribute energy load but risk selecting low-energy nodes and suffer heavy multipath loss during direct long-range transmissions to the Base Station, whereas PEGASIS \cite{lindsey2002pegasis} forms a single greedy nearest-neighbor chain to shorten transmission distances at the cost of high end-to-end delay, and HEED \cite{younis2004heed} incorporates residual energy into clustering at the expense of extra control overhead. Because existing studies typically treat deployment optimization and routing separately, combining geometry-guided multi-objective placement with energy-aware hybrid routing offers a promising path to maximize both coverage and battery longevity.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 3: TECHNOLOGY
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{TECHNOLOGY}
+\label{chap:model}
+
+\section{Software Stack and Simulation Tools}
+The project combines a Python simulation backend with an interactive web frontend. The optimization and routing engines are implemented in Python 3 using NumPy for vectorized distance and matrix calculations, SciPy for bounded Voronoi tessellation, Pandas for structured metric logging, and Matplotlib for generating comparative plots. The interactive 3D workbench is built with Vite, Three.js for WebGL 3D field rendering, and Chart.js for live node-survival and residual-energy graphs.
+
+\section{Network Setup and Assumptions}
+To test all algorithms fairly under the exact same conditions, our simulator models a $100\text{ m} \times 100\text{ m}$ flat square field containing $N = 50$ homogeneous sensor nodes. Each sensor monitors a circular area with a sensing radius of $R_s = 15\text{ m}$ and communicates directly with neighbors within a communication radius of $R_c = 30\text{ m}$. Every node starts with an identical initial battery of $E_0 = 0.5\text{ J}$. The Base Station (Sink) is positioned outside the field at $(50, 150)\text{ m}$ and is assumed to have unlimited power.
+
+\section{Coverage, Overlap, and Hole Metrics}
+The $100\text{ m} \times 100\text{ m}$ field is divided into a uniform grid of sample points. For each grid point, the simulator counts how many active sensors cover it within distance $R_s$. The Coverage Ratio (CR) is the percentage of grid points covered by at least one sensor, while the Hole Ratio (HR) is the percentage of uncovered grid points ($100\% - \text{CR}$). The Overlap Ratio (OR) measures the fraction of covered points monitored by two or more sensors simultaneously. Moving a sensor by distance $d_{move}$ consumes relocation energy defined as:
+\begin{equation}
+E_{move} = d_{move} \times c_{move}, \quad \text{where } c_{move} = 0.005\text{ J/m}
+\end{equation}
+
+\section{First-Order Radio Energy Model}
+When a sensor transmits a $k$-bit data packet ($k = 4000\text{ bits}$) over distance $d$, its battery loses energy according to the first-order radio energy model:
+\begin{equation}
+E_{Tx}(k, d) = 
+\begin{cases}
+k \cdot E_{elec} + k \cdot \epsilon_{fs} \cdot d^2 & \text{if } d \le d_0 \\[0.5em]
+k \cdot E_{elec} + k \cdot \epsilon_{mp} \cdot d^4 & \text{if } d > d_0
+\end{cases}
+\end{equation}
+where $E_{elec} = 50\text{ nJ/bit}$ is the electronics energy, $\epsilon_{fs} = 10\text{ pJ/bit/m}^2$ is the free-space amplifier factor, $\epsilon_{mp} = 0.0013\text{ pJ/bit/m}^4$ is the multipath fading factor, and $d_0 = \sqrt{\epsilon_{fs}/\epsilon_{mp}} \approx 87.7\text{ m}$ is the threshold distance. Receiving a packet costs $E_{Rx}(k) = k \cdot E_{elec}$, and combining incoming packets costs $E_{DA} = 5\text{ nJ/bit}$. Because long-range transmission scales as $d^4$, keeping communication hops short preserves substantial battery energy.
+
+\section{Network Lifetime Metrics}
+During the routing phase, network longevity is measured using three standard milestones: First Node Dead (FND), which is the round when the very first sensor runs out of battery; Half of Nodes Dead (HND), which is the round when half of the sensors ($25$ out of $50$) have died; and Last Node Dead (LND), which is the round when all sensors have depleted their batteries.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 4: METHODOLOGY
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{METHODOLOGY}
+\label{chap:methodology}
+
+The proposed system connects spatial sensor placement and energy-efficient data routing into a unified two-phase pipeline. First, sensors are deployed randomly in the $100\text{ m} \times 100\text{ m}$ field. In Phase 1, the EA-VVF-MOPSO framework repositions the sensors to maximize area coverage and eliminate blind spots while strictly limiting physical movement energy. In Phase 2, the optimized layout feeds directly into the Hybrid LEACH--PEGASIS routing engine, which collects and forwards sensed data to the Base Station across 1000 operational rounds.
+
+EA-VVF-MOPSO works by blending three complementary techniques into one coordinated optimizer. First, bounded Voronoi partitioning divides the sensing field into individual polygonal cells around each sensor so that uncovered cell corners immediately reveal where coverage holes exist. Second, a Virtual Force mechanism applies gentle local forces to each sensor: overlapping neighbors push each other apart to reduce redundant sensing, nearby coverage holes pull sensors toward unmonitored regions, and boundary forces keep nodes safely inside the field. Third, Multi-Objective Particle Swarm Optimization (MOPSO) evolves a swarm of 30 candidate layouts over iterations while maintaining an external Pareto archive that balances five competing goals simultaneously: maximizing coverage ratio, minimizing sensing overlap, minimizing coverage holes, maximizing average residual energy, and minimizing total node displacement. To prevent weak sensors from draining their batteries on relocation, an energy-aware controller checks each node's remaining battery before applying any move and locks any node whose energy falls below $30\%$ of $E_0$.
+
+We combined Voronoi geometry, Virtual Force, and MOPSO because each method fixes the weakness of the others. Pure MOPSO searches broadly across the solution space but converges slowly and often moves sensors over long, battery-wasting paths. Pure Virtual Force adjusts positions quickly in local neighborhoods but lacks global balance and can leave unnecessary overlap. Pure Centroidal Voronoi pulls nodes inward, which shrinks outer boundary coverage. By seeding the MOPSO swarm with Voronoi and Virtual Force candidates and applying selective Virtual Force guidance during swarm updates, EA-VVF-MOPSO achieves near-complete coverage ($98.72\%$) with more than $10\times$ less movement energy ($1.26\text{ J}$) than standalone PSO or Genetic Algorithms. This significance is critical because saving energy during placement leaves the nodes healthy for long-term data communication.
+
+In the second phase, Hybrid LEACH--PEGASIS combines the strengths of clustering and chain-based routing. Instead of electing Cluster Heads randomly like LEACH, the protocol sorts all living nodes by their remaining battery energy and rotates Cluster Head duty among the top $5\%$ highest-energy nodes, preventing weak nodes from burning out early. Regular member nodes join their nearest Cluster Head and form a short greedy nearest-neighbor chain inside each cluster, passing and compressing packets hop-by-hop rather than transmitting individually over longer star links. Finally, Cluster Heads check whether another Cluster Head lies within $75\text{ m}$ and forward aggregated packets via multi-hop relays toward the Base Station at $(50, 150)$, avoiding costly $d^4$ long-distance transmissions and tripling network lifetime compared to LEACH.
+
+To make these algorithms easy to inspect and demonstrate, we also developed an interactive 3D web workbench using Three.js, Chart.js, and Vite. Users can orbit around the 3D sensor field, toggle Initial Ghosts to compare before-and-after placement trails, inspect 2D Voronoi partitions and coverage heatmaps, run live multi-hop routing streams with memory-safe GPU buffer management, and view live benchmark table and radar chart comparisons in real time.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 5: RESULTS AND PERFORMANCE ANALYSIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{RESULTS AND PERFORMANCE ANALYSIS}
+\label{chap:results}
+
+\section{Phase 1: Coverage Optimization Results}
+We compared EA-VVF-MOPSO against six baselines on the $100\text{ m} \times 100\text{ m}$ field with $50$ sensors ($R_s = 15\text{ m}$). Figure~\ref{fig:init_deploy} shows the initial random drop, Figure~\ref{fig:voronoi} shows the Voronoi tessellation used to spot gaps, and Figure~\ref{fig:heatmap} shows the resulting coverage density heatmap.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{initial_deployment.png}
+\caption{Initial random sensor deployment showing overlaps and gaps.}
+\label{fig:init_deploy}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{voronoi_tessellation.png}
+\caption{Voronoi tessellation used to detect coverage holes.}
+\label{fig:voronoi}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{coverage_heatmap.png}
+\caption{Coverage density heatmap after optimization.}
+\label{fig:heatmap}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{algorithms_comparison_metrics.png}
+\caption{Comparison of coverage, overlap, holes, and displacement.}
+\label{fig:algo_metrics}
+\end{minipage}
+\end{figure}
+
+Table~\ref{tab:cov_benchmark} lists the benchmark metrics recorded from the simulation runs.
+
+\begin{table}[H]
+\centering
+\caption{Phase 1 coverage optimization benchmark across algorithms.}
+\label{tab:cov_benchmark}
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Cov. (\%)} & \textbf{Holes (\%)} & \textbf{Move (m)} & \textbf{Energy (J)} \\
+\hline
+Random (Baseline) & 94.57 & 5.43 & 0.00 & 0.00 \\
+Standard PSO & 100.00 & 0.00 & 2644.43 & 13.22 \\
+Genetic Algorithm (GA) & 99.98 & 0.02 & 2865.42 & 14.33 \\
+Virtual Force (VFA) & 100.00 & 0.00 & 475.12 & 2.38 \\
+Centroidal Voronoi & 46.24 & 53.76 & 2681.58 & 13.41 \\
+Standard MOPSO & 93.24 & 6.76 & 2227.23 & 11.14 \\
+EA-VVF-MOPSO (Proposed) & 98.72 & 1.28 & 252.75 & 1.26 \\
+\hline
+\end{tabular}
+\end{table}
+
+Standard PSO and GA achieve near-$100\%$ coverage, but they force sensors to travel $2644\text{--}2865\text{ m}$ in total, burning $13.22\text{--}14.33\text{ J}$ of battery just to relocate. In contrast, EA-VVF-MOPSO achieves $98.72\%$ coverage (reducing holes from $5.43\%$ down to $1.28\%$) while moving sensors only $252.75\text{ m}$ in total ($1.26\text{ J}$), which is more than $10\times$ less movement energy than PSO or GA.
+
+Figures~\ref{fig:conv_curves} and \ref{fig:pareto} show the convergence curves and Pareto trade-off front.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{algorithms_convergence_curves.png}
+\caption{Convergence curves of optimization algorithms.}
+\label{fig:conv_curves}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{pareto_front_scatter.png}
+\caption{Pareto front: coverage vs. movement cost.}
+\label{fig:pareto}
+\end{minipage}
+\end{figure}
+
+\section{Phase 2: Routing Lifetime and Energy Results}
+Next, we ran $1000$ rounds of data collection to compare LEACH, PEGASIS, and Hybrid LEACH--PEGASIS. Table~\ref{tab:routing_milestones} summarizes the lifetime milestones, and Table~\ref{tab:residual_energy} tracks remaining average battery energy at key rounds.
+
+\begin{table}[H]
+\centering
+\caption{Network lifetime comparison across 1000 rounds ($N=50$ nodes).}
+\label{tab:routing_milestones}
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Routing Protocol} & \textbf{First Node Dead} & \textbf{Half Nodes Dead} & \textbf{Last Node Dead} \\
+\hline
+LEACH & Round 51 & Round 128 & Round 282 \\
+PEGASIS & Round 165 & Round 357 & Round 452 \\
+Hybrid LEACH--PEGASIS & Round 490 & Round 641 & Round 863 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Alive nodes and average residual energy (J) at milestone rounds.}
+\label{tab:residual_energy}
+\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Round} & \textbf{LEACH (Alive / J)} & \textbf{PEGASIS (Alive / J)} & \textbf{Hybrid (Alive / J)} \\
+\hline
+1 & 50 / 0.464 J & 50 / 0.465 J & 50 / 0.468 J \\
+100 & 33 / 0.165 J & 50 / 0.340 J & 50 / 0.422 J \\
+200 & 4 / 0.036 J & 48 / 0.219 J & 50 / 0.382 J \\
+400 & 0 / 0.000 J & 11 / 0.032 J & 50 / 0.310 J \\
+600 & 0 / 0.000 J & 0 / 0.000 J & 34 / 0.198 J \\
+800 & 0 / 0.000 J & 0 / 0.000 J & 2 / 0.084 J \\
+\hline
+\end{tabular}
+\end{table}
+
+As shown in Figures~\ref{fig:routing_life}, \ref{fig:routing_eng}, and \ref{fig:pipeline_impact}, Hybrid LEACH--PEGASIS lasts $3\times$ longer than LEACH (Round 863 vs. Round 282) and nearly $2\times$ longer than PEGASIS (Round 863 vs. Round 452). The first node in Hybrid stays alive until Round 490, which is longer than the entire lifetime of both LEACH and PEGASIS.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{routing_comparison_lifetime.png}
+\caption{Alive nodes over 1000 rounds.}
+\label{fig:routing_life}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{routing_comparison_energy.png}
+\caption{Average residual energy over 1000 rounds.}
+\label{fig:routing_eng}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{deployment_impact_on_routing_efficiency.png}
+\caption{End-to-end impact of deployment optimization on downstream routing efficiency.}
+\label{fig:pipeline_impact}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPTER 6: CONCLUSION AND FUTURE SCOPE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{CONCLUSION AND FUTURE SCOPE}
+\label{chap:conclusion}
+
+\section{Conclusion}
+In this minor project, we built a complete two-phase framework that addresses both major battery-draining challenges in Wireless Sensor Networks. By combining Voronoi hole detection, Virtual Forces, and an energy-aware movement lock inside EA-VVF-MOPSO, area coverage improved to $98.72\%$ while using over $10\times$ less movement energy ($1.26\text{ J}$) than standard PSO ($13.22\text{ J}$) or GA ($14.33\text{ J}$). In data routing, Hybrid LEACH--PEGASIS selected Cluster Heads based on remaining battery, formed short local chains inside clusters, and used multi-hop forwarding between Cluster Heads, keeping the network alive until Round 863 and outlasting LEACH (Round 282) and PEGASIS (Round 452) by a wide margin. Finally, our interactive 3D web workbench makes it easy to inspect the 3D sensor layout, Voronoi regions, and battery charts in real time.
+
+\section{Limitations}
+The experiments were conducted in a software simulation rather than on physical sensor hardware, and the field was modeled primarily as a 2D/3D open space without complex real-world signal interference.
+
+\section{Future Scope}
+Future extensions include testing obstacle-aware movement around complex 3D barriers, evaluating a mobile Base Station to shorten transmission distances further, and validating the routing logic on physical low-power sensor hardware.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{singlespace}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{singlespace}
+
+\end{document}
