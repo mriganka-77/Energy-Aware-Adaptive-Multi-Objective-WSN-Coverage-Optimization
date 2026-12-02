@@ -1171,7 +1171,7 @@ function createBaseStation() {
 
 function rebuildObstacleMeshes() {
   if (!obstacleGroup) return;
-  while (obstacleGroup.children.length) obstacleGroup.remove(obstacleGroup.children[0]);
+  disposeGroup(obstacleGroup);
 
   if (!STATE.obstacles || STATE.obstacles.length === 0) return;
 
@@ -1217,7 +1217,7 @@ function rebuildObstacleMeshes() {
 
 function rebuildPoiMeshes() {
   if (!poiGroup) return;
-  while (poiGroup.children.length) poiGroup.remove(poiGroup.children[0]);
+  disposeGroup(poiGroup);
 
   if (!STATE.poiList || STATE.poiList.length === 0) return;
 
@@ -1290,7 +1290,7 @@ function rebuildPoiMeshes() {
 
 function rebuildJammerMeshes() {
   if (!jammerGroup) return;
-  while (jammerGroup.children.length) jammerGroup.remove(jammerGroup.children[0]);
+  disposeGroup(jammerGroup);
   if (!STATE.jammers || STATE.jammers.length === 0) return;
 
   STATE.jammers.forEach(jam => {
@@ -1373,12 +1373,40 @@ function createEmpShockwave(x, y, radius) {
   empShockwaveGroup.add(shockMesh);
 }
 
+function disposeObject3D(obj) {
+  if (!obj) return;
+  if (obj.children && obj.children.length > 0) {
+    for (let i = obj.children.length - 1; i >= 0; i--) {
+      disposeObject3D(obj.children[i]);
+    }
+  }
+  if (obj.geometry && !obj.geometry._isShared) {
+    obj.geometry.dispose();
+  }
+  if (obj.material) {
+    if (Array.isArray(obj.material)) {
+      obj.material.forEach(m => { if (m && !m._isShared) m.dispose(); });
+    } else if (!obj.material._isShared) {
+      obj.material.dispose();
+    }
+  }
+}
+
+function disposeGroup(group) {
+  if (!group) return;
+  while (group.children.length) {
+    const child = group.children[group.children.length - 1];
+    group.remove(child);
+    disposeObject3D(child);
+  }
+}
+
 function rebuildSceneMeshes() {
   if (!nodeGroup) return;
 
-  while (nodeGroup.children.length) nodeGroup.remove(nodeGroup.children[0]);
-  while (diskGroup.children.length) diskGroup.remove(diskGroup.children[0]);
-  while (linkGroup.children.length) linkGroup.remove(linkGroup.children[0]);
+  disposeGroup(nodeGroup);
+  disposeGroup(diskGroup);
+  disposeGroup(linkGroup);
 
   rebuildObstacleMeshes();
   rebuildPoiMeshes();
@@ -1386,9 +1414,25 @@ function rebuildSceneMeshes() {
 
   const nodes = STATE.nodes;
   const sphereGeo = new THREE.SphereGeometry(STATE.sensingRadius, 24, 16);
+  sphereGeo._isShared = true;
+  const shellGeo = new THREE.CylinderGeometry(1.6, 2.0, 1.1, 16);
+  shellGeo._isShared = true;
+  const shellMat = new THREE.MeshStandardMaterial({ color: 0x131722, metalness: 0.9, roughness: 0.2 });
+  shellMat._isShared = true;
+  const coreGeo = new THREE.SphereGeometry(1.15, 16, 12);
+  coreGeo._isShared = true;
+  const haloGeo = new THREE.TorusGeometry(2.8, 0.18, 8, 24);
+  haloGeo._isShared = true;
+  const battGeo = new THREE.RingGeometry(1.6, 1.95, 16);
+  battGeo._isShared = true;
+  const sleepGeo = new THREE.RingGeometry(2.1, 2.4, 16);
+  sleepGeo._isShared = true;
   const ghostGeo = STATE.showGhosts ? new THREE.SphereGeometry(0.95, 10, 8) : null;
+  if (ghostGeo) ghostGeo._isShared = true;
   const ghostMat = STATE.showGhosts ? new THREE.MeshBasicMaterial({ color: 0x94A3B8, transparent: true, opacity: 0.45 }) : null;
+  if (ghostMat) ghostMat._isShared = true;
   const trailMat = STATE.showGhosts ? new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.45 }) : null;
+  if (trailMat) trailMat._isShared = true;
 
   nodes.forEach((node) => {
     const isAlive = (node.energy > 0.001);
@@ -1453,19 +1497,12 @@ function rebuildSceneMeshes() {
       emissiveIntensity = 0.8;
     }
 
-    // Cylindrical Puck Base
-    const shellGeo = new THREE.CylinderGeometry(1.6, 2.0, 1.1, 16);
-    const shellMat = new THREE.MeshStandardMaterial({
-      color: 0x131722,
-      metalness: 0.9,
-      roughness: 0.2
-    });
+    // Cylindrical Puck Base (shared geometry & material)
     const shell = new THREE.Mesh(shellGeo, shellMat);
     shell.rotation.x = Math.PI / 2;
     nodeContainer.add(shell);
 
-    // Glowing Sensor Optical Core
-    const coreGeo = new THREE.SphereGeometry(1.15, 16, 12);
+    // Glowing Sensor Optical Core (shared geometry)
     const coreMat = new THREE.MeshStandardMaterial({
       color: coreColor,
       emissive: emissiveColor,
@@ -1477,9 +1514,8 @@ function rebuildSceneMeshes() {
     core.position.z = 0.5;
     nodeContainer.add(core);
 
-    // Cluster Head Beacon Ring
+    // Cluster Head Beacon Ring (shared geometry)
     if (node.isCH) {
-      const haloGeo = new THREE.TorusGeometry(2.8, 0.18, 8, 24);
       const haloMat = new THREE.MeshBasicMaterial({ color: 0xFBBF24, wireframe: true });
       const halo = new THREE.Mesh(haloGeo, haloMat);
       halo.name = 'chHalo';
@@ -1487,14 +1523,13 @@ function rebuildSceneMeshes() {
       nodeContainer.add(halo);
     }
 
-    // Micro Status Ring (Battery status)
+    // Micro Status Ring (Battery status, shared geometry)
     if (isAlive) {
       const battRatio = node.energy / 0.50;
       let haloColor = 0x10B981;
       if (battRatio < 0.3) haloColor = 0xF43F5E;
       else if (battRatio < 0.6) haloColor = 0xFBBF24;
 
-      const battGeo = new THREE.RingGeometry(1.6, 1.95, 16);
       const battMat = new THREE.MeshBasicMaterial({
         color: haloColor,
         side: THREE.DoubleSide,
@@ -1506,9 +1541,8 @@ function rebuildSceneMeshes() {
       nodeContainer.add(battRing);
     }
 
-    // Sleep Indicator Ring
+    // Sleep Indicator Ring (shared geometry)
     if (isSleeping) {
-      const sleepGeo = new THREE.RingGeometry(2.1, 2.4, 16);
       const sleepMat = new THREE.MeshBasicMaterial({
         color: 0x818CF8,
         side: THREE.DoubleSide,
@@ -1548,17 +1582,29 @@ function rebuildSceneMeshes() {
   }
 }
 
-// Kinetic Particle Packet Stream
+// Kinetic Particle Packet Stream (shared geometry & material cache to prevent GPU memory leaks)
+let SHARED_PACKET_GEO = null;
+const PACKET_MAT_CACHE = {};
+
 function spawnFlyingPacket(fromX, fromY, fromZ, toX, toY, toZ, colorHex = 0x38BDF8) {
   if (!packetGroup) return;
+  if (activePackets.length >= 60) return;
 
-  const pGeo = new THREE.SphereGeometry(0.75, 8, 8);
-  const pMat = new THREE.MeshBasicMaterial({
-    color: colorHex,
-    transparent: true,
-    opacity: 0.95
-  });
-  const pMesh = new THREE.Mesh(pGeo, pMat);
+  if (!SHARED_PACKET_GEO) {
+    SHARED_PACKET_GEO = new THREE.SphereGeometry(0.75, 8, 8);
+    SHARED_PACKET_GEO._isShared = true;
+  }
+  if (!PACKET_MAT_CACHE[colorHex]) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: 0.95
+    });
+    mat._isShared = true;
+    PACKET_MAT_CACHE[colorHex] = mat;
+  }
+
+  const pMesh = new THREE.Mesh(SHARED_PACKET_GEO, PACKET_MAT_CACHE[colorHex]);
   pMesh.position.set(fromX, fromY, fromZ);
   packetGroup.add(pMesh);
 
@@ -1567,7 +1613,7 @@ function spawnFlyingPacket(fromX, fromY, fromZ, toX, toY, toZ, colorHex = 0x38BD
     start: new THREE.Vector3(fromX, fromY, fromZ),
     end: new THREE.Vector3(toX, toY, toZ),
     progress: 0,
-    speed: 0.07 + Math.random() * 0.02
+    speed: 0.08 + Math.random() * 0.03
   });
 }
 
@@ -1578,8 +1624,6 @@ function updateFlyingPackets() {
 
     if (p.progress >= 1.0) {
       packetGroup.remove(p.mesh);
-      p.mesh.geometry.dispose();
-      p.mesh.material.dispose();
       activePackets.splice(i, 1);
     } else {
       p.mesh.position.lerpVectors(p.start, p.end, p.progress);
@@ -2480,7 +2524,7 @@ function runSingleRoutingRound(protocol = 'hybrid') {
   nodes.forEach(n => n.isCH = false);
 
   if (routingBeamGroup) {
-    while (routingBeamGroup.children.length) routingBeamGroup.remove(routingBeamGroup.children[0]);
+    disposeGroup(routingBeamGroup);
   }
 
   // --- DUTY-CYCLE ENGINE: Autonomous Wake-up, Passive Drain & Ambient Harvesting ---
@@ -2711,8 +2755,8 @@ function runSingleRoutingRound(protocol = 'hybrid') {
     updateDutyCycleSchedule();
   }
 
-  rebuildSceneMeshes();
-  if (routingSimState.round % 2 === 0 || aliveNodes.length === 0) {
+  if (routingSimState.round % 3 === 0 || aliveNodes.length === 0) {
+    rebuildSceneMeshes();
     compute2DGridMetrics();
   }
   updateRoutingTelemetryUI(aliveNodes.length, protocol);
@@ -2736,7 +2780,7 @@ function startLiveRouting(protocol = 'hybrid') {
     if (routingSimState.round >= routingSimState.maxRounds || STATE.nodes.every(n => n.energy <= 0.001)) {
       stopLiveRouting();
     }
-  }, 100);
+  }, 150);
 }
 
 function stopLiveRouting() {
@@ -2768,10 +2812,10 @@ function resetLiveRouting() {
   }
   updateDutyCycleSchedule();
   if (routingBeamGroup) {
-    while (routingBeamGroup.children.length) routingBeamGroup.remove(routingBeamGroup.children[0]);
+    disposeGroup(routingBeamGroup);
   }
   if (packetGroup) {
-    while (packetGroup.children.length) packetGroup.remove(packetGroup.children[0]);
+    disposeGroup(packetGroup);
   }
   activePackets = [];
 
