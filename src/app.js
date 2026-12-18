@@ -2285,19 +2285,25 @@ function draw2DVoronoi() {
   const activeNodes = STATE.nodes.filter(n => n.energy > 0.001);
   if (activeNodes.length === 0) return;
 
-  const sampleStep = 4;
+  const sampleStep = 3;
   const palette = [
-    'rgba(56, 189, 248, 0.14)',
-    'rgba(99, 102, 241, 0.14)',
-    'rgba(168, 85, 247, 0.14)',
-    'rgba(16, 185, 129, 0.14)',
-    'rgba(245, 158, 11, 0.14)',
-    'rgba(244, 63, 94, 0.14)'
+    'rgba(56, 189, 248, 0.28)',
+    'rgba(99, 102, 241, 0.28)',
+    'rgba(168, 85, 247, 0.28)',
+    'rgba(16, 185, 129, 0.28)',
+    'rgba(245, 158, 11, 0.28)',
+    'rgba(244, 63, 94, 0.28)'
   ];
 
-  for (let py = 0; py < h; py += sampleStep) {
+  const cols = Math.ceil(w / sampleStep);
+  const rows = Math.ceil(h / sampleStep);
+  const ownerGrid = new Int16Array(cols * rows);
+
+  for (let r = 0; r < rows; r++) {
+    const py = r * sampleStep;
     const fy = (1 - py / h) * STATE.fieldHeight;
-    for (let px = 0; px < w; px += sampleStep) {
+    for (let c = 0; c < cols; c++) {
+      const px = c * sampleStep;
       const fx = (px / w) * STATE.fieldWidth;
 
       let nearestIdx = 0;
@@ -2310,7 +2316,10 @@ function draw2DVoronoi() {
         }
       }
 
-      ctx.fillStyle = palette[nearestIdx % palette.length];
+      ownerGrid[r * cols + c] = nearestIdx;
+      const isEdge = (c > 0 && ownerGrid[r * cols + (c - 1)] !== nearestIdx) ||
+                     (r > 0 && ownerGrid[(r - 1) * cols + c] !== nearestIdx);
+      ctx.fillStyle = isEdge ? 'rgba(226, 232, 240, 0.35)' : palette[nearestIdx % palette.length];
       ctx.fillRect(px, py, sampleStep, sampleStep);
     }
   }
@@ -3010,6 +3019,7 @@ function initApp() {
 
       if (tabId === '2d-grid') {
         compute2DGridMetrics();
+        requestAnimationFrame(() => compute2DGridMetrics());
       } else if (tabId === 'routing') {
         setTimeout(() => {
           if (STATE.charts.lifetime) STATE.charts.lifetime.resize();
