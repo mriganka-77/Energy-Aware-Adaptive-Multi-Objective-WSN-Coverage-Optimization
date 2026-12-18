@@ -590,7 +590,61 @@ input[type="range"] {
 }
 .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
 .btn-emp-blast { border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
+.btn-pipeline { border-color: rgba(56, 189, 248, 0.3); color: var(--accent-cyan); font-size: 0.76rem; }
 .pulse-warning-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-rose); }
+
+/* Data Source Segmented Toggle & Speed Pills */
+.source-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+.source-btn {
+  padding: 0.38rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.source-btn:hover { color: var(--text-primary); }
+.source-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.speed-pills {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.12rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+.speed-btn {
+  padding: 0.12rem 0.42rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.speed-btn.active {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
 
 #routing-live-status-badge {
   padding: 0.42rem 0.65rem;

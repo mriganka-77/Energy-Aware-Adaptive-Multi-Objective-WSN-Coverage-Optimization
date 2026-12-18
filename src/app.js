@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { Chart, registerables } from 'chart.js';
 import { BENCHMARK_DEPLOYMENTS, BENCHMARK_FND } from './data/benchmark_deployments.js';
+import REAL_DATASET from './data/real_dataset.json';
 
 Chart.register(...registerables);
 
@@ -24,6 +25,9 @@ const STATE = {
   fieldWidth: 100,
   fieldHeight: 100,
   seed: 42,
+  dataSource: 'simulation',
+  routingSpeed: 1,
+  autoRunPipeline: false,
   activeAlgorithm: 'random',
   isOptimizing: false,
   isOptimized: false,
@@ -302,9 +306,18 @@ function generateDeployments() {
   STATE.baselineMetrics = null;
   STATE.isOptimized = false;
 
+  const useRealDataset = (STATE.dataSource === 'dataset' && Array.isArray(REAL_DATASET) && REAL_DATASET.length > 0);
+
   for (let i = 0; i < STATE.numSensors; i++) {
-    const x = rng() * (STATE.fieldWidth - 10) + 5;
-    const y = rng() * (STATE.fieldHeight - 10) + 5;
+    let x, y;
+    if (useRealDataset) {
+      const rec = REAL_DATASET[i % REAL_DATASET.length];
+      x = Math.max(2, Math.min(STATE.fieldWidth - 2, rec.x));
+      y = Math.max(2, Math.min(STATE.fieldHeight - 2, rec.y));
+    } else {
+      x = rng() * (STATE.fieldWidth - 10) + 5;
+      y = rng() * (STATE.fieldHeight - 10) + 5;
+    }
     STATE.nodes.push({
       id: i,
       x: x,
@@ -317,6 +330,14 @@ function generateDeployments() {
       sleepState: 'active'
     });
   }
+
+  const srcLabel = document.getElementById('viewport-source-label');
+  if (srcLabel) {
+    srcLabel.innerText = useRealDataset
+      ? `100m × 100m Field • Real Dataset (WSN_Dataset.csv) • Sink (50, 150)`
+      : `100m × 100m Field • Simulation (Seed 42) • Sink (50, 150)`;
+  }
+
   updateDutyCycleSchedule();
 }
 
@@ -2776,9 +2797,13 @@ function startLiveRouting(protocol = 'hybrid') {
   if (btnTab) btnTab.innerText = `Pause Routing Cycle`;
 
   routingSimState.intervalId = setInterval(() => {
-    runSingleRoutingRound(routingSimState.protocol);
-    if (routingSimState.round >= routingSimState.maxRounds || STATE.nodes.every(n => n.energy <= 0.001)) {
-      stopLiveRouting();
+    const stepsPerTick = STATE.routingSpeed || 1;
+    for (let s = 0; s < stepsPerTick; s++) {
+      if (routingSimState.round >= routingSimState.maxRounds || STATE.nodes.every(n => n.energy <= 0.001)) {
+        stopLiveRouting();
+        return;
+      }
+      runSingleRoutingRound(routingSimState.protocol);
     }
   }, 150);
 }
@@ -3129,7 +3154,7 @@ function initApp() {
 
       const scenarioKey = STATE.currentScenario || 's2';
       const benchmarkSet = BENCHMARK_DEPLOYMENTS[scenarioKey];
-      const targetCoords = (benchmarkSet && benchmarkSet[selectedAlgo] && benchmarkSet[selectedAlgo].length === STATE.nodes.length)
+      const targetCoords = (STATE.dataSource === 'simulation' && benchmarkSet && benchmarkSet[selectedAlgo] && benchmarkSet[selectedAlgo].length === STATE.nodes.length)
         ? benchmarkSet[selectedAlgo]
         : null;
 
@@ -3235,10 +3260,70 @@ function initApp() {
 
           optBtn.innerText = `Re-run ${selectedAlgo.toUpperCase()} Optimization`;
           optBtn.disabled = false;
+
+          if (STATE.autoRunPipeline) {
+            STATE.autoRunPipeline = false;
+            const protoSelect = document.getElementById('select-routing-proto');
+            const proto = protoSelect ? protoSelect.value : 'hybrid';
+            showToast(`Optimization done (${STATE.metrics.coverage.toFixed(2)}% coverage) — starting ${proto.toUpperCase()} routing!`);
+            startLiveRouting(proto);
+          }
         }
       }, 35);
     });
   }
+
+  // Data Source Toggle (Simulation vs Real Dataset)
+  const btnSourceSim = document.getElementById('btn-source-sim');
+  const btnSourceDataset = document.getElementById('btn-source-dataset');
+  function switchDataSource(mode) {
+    if (STATE.dataSource === mode) return;
+    SFX.click();
+    STATE.dataSource = mode;
+    if (btnSourceSim) btnSourceSim.classList.toggle('active', mode === 'simulation');
+    if (btnSourceDataset) btnSourceDataset.classList.toggle('active', mode === 'dataset');
+    resetLiveRouting();
+    generateDeployments();
+    rebuildSceneMeshes();
+    compute2DGridMetrics();
+    showToast(mode === 'dataset' ? `Loaded ${STATE.numSensors} nodes from WSN_Dataset.csv` : `Switched to Simulation mode (Seed 42)`);
+  }
+  if (btnSourceSim) btnSourceSim.addEventListener('click', () => switchDataSource('simulation'));
+  if (btnSourceDataset) btnSourceDataset.addEventListener('click', () => switchDataSource('dataset'));
+
+  // Routing Speed Selector (1x, 3x, 5x)
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      SFX.click();
+      STATE.routingSpeed = parseInt(btn.dataset.speed, 10) || 1;
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // One-Click Auto Pipeline (Phase 1 -> Phase 2)
+  const btnFullPipeline = document.getElementById('btn-run-full-pipeline');
+  if (btnFullPipeline && optBtn) {
+    btnFullPipeline.addEventListener('click', () => {
+      STATE.autoRunPipeline = true;
+      optBtn.click();
+    });
+  }
+
+  // Productivity Keyboard Shortcuts (Space = Routing, O = Optimize, R = Reset, G = Ghosts)
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      document.getElementById('btn-start-routing')?.click();
+    } else if (e.key === 'o' || e.key === 'O') {
+      optBtn?.click();
+    } else if (e.key === 'r' || e.key === 'R') {
+      document.getElementById('btn-reset-deployment')?.click();
+    } else if (e.key === 'g' || e.key === 'G') {
+      window.toggleInitialGhosts?.();
+    }
+  });
 
   // Algorithm Dropdown change
   if (algoSelect) {

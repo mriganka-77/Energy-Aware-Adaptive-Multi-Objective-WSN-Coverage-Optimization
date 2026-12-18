@@ -175,7 +175,7 @@
           <div class="viewport-overlay-top">
             <div class="viewport-pill">
               <span class="live-pulse-dot"></span>
-              <span>100m × 100m Field • Sink (50, 150)</span>
+              <span id="viewport-source-label">100m × 100m Field • Simulation • Sink (50, 150)</span>
             </div>
             <div class="viewport-pill muted" id="viewport-fps-chip">
               <span>60 FPS</span>
@@ -247,9 +247,22 @@
           <div class="sidebar-section">
             <div class="sidebar-section-header">
               <span class="section-eyebrow">Quick Simulation</span>
-              <button class="btn-text-reset" id="btn-reset-deployment" data-explain="btn-reset-deployment" title="Reset to random initial drop">
+              <button class="btn-text-reset" id="btn-reset-deployment" data-explain="btn-reset-deployment" title="Reset field (Shortcut: R)">
                 Reset Field
               </button>
+            </div>
+
+            <!-- Data Source Toggle: Simulation vs Real Dataset -->
+            <div class="control-group">
+              <span class="control-label"><span>Data Source</span></span>
+              <div class="source-toggle" role="group" aria-label="Data Source">
+                <button type="button" class="source-btn active" id="btn-source-sim" title="Use synthetic benchmark coordinates (Seed 42)">
+                  Simulation
+                </button>
+                <button type="button" class="source-btn" id="btn-source-dataset" title="Use real coordinates from WSN_Dataset.csv">
+                  Real Dataset
+                </button>
+              </div>
             </div>
 
             <div class="control-group">
@@ -266,14 +279,19 @@
               </select>
             </div>
 
-            <button class="btn-primary-glow" id="btn-run-optimization" data-explain="btn-run-opt">
+            <button class="btn-primary-glow" id="btn-run-optimization" data-explain="btn-run-opt" title="Optimize sensor positions (Shortcut: O)">
               <span>1. Optimize Coverage</span>
             </button>
 
-            <div class="control-group" style="margin-top: 0.9rem;">
-              <label class="control-label" for="select-routing-proto">
+            <div class="control-group" style="margin-top: 0.75rem;">
+              <div class="control-label">
                 <span>Phase 2: Routing Protocol</span>
-              </label>
+                <div class="speed-pills" title="Routing simulation speed">
+                  <button type="button" class="speed-btn active" id="btn-speed-1x" data-speed="1">1x</button>
+                  <button type="button" class="speed-btn" id="btn-speed-3x" data-speed="3">3x</button>
+                  <button type="button" class="speed-btn" id="btn-speed-5x" data-speed="5">5x</button>
+                </div>
+              </div>
               <select id="select-routing-proto" class="form-select" data-explain="routing-proto-select">
                 <option value="hybrid" selected>Hybrid LEACH-PEGASIS</option>
                 <option value="pegasis">PEGASIS (Chain)</option>
@@ -281,8 +299,12 @@
               </select>
             </div>
 
-            <button class="btn-primary-glow btn-routing" id="btn-start-routing" data-explain="btn-start-routing">
+            <button class="btn-primary-glow btn-routing" id="btn-start-routing" data-explain="btn-start-routing" title="Start/Pause routing stream (Shortcut: Space)">
               <span>2. Run Routing Stream</span>
+            </button>
+
+            <button class="btn-secondary btn-pipeline" id="btn-run-full-pipeline" title="Automatically run Phase 1 optimization followed by Phase 2 routing">
+              <span>Auto-Run Full Pipeline (1 → 2)</span>
             </button>
 
             <div id="routing-live-status-badge" style="display: none;">
